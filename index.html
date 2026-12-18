@@ -24,6 +24,7 @@ a{color:var(--blue)}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:fixed;left:0;right:0;top:15%;margin:0 auto;max-width:900px;background:#fff!important;color:#000!important;border-color:#1d5fd1;padding:60px 40px}.cert .who{color:#1d5fd1!important}.top,.shell>nav{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -407,15 +408,20 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';drawR
 /* my progress: report, certificate, move to another computer, admin */
 const report=()=>{const n=order.filter(done).length;const L=[`Goodwin Brothers OPC Training: progress report`,`Name: ${S.name||'(not entered)'}`,`Date: ${nice(today())}`,`Modules complete: ${n} of ${order.length}${S.doneAt?` (course finished ${nice(S.doneAt)})`:''}`,''];
   C.levels.forEach(l=>{L.push(`${l.name}: ${l.mods.filter(done).length} of ${l.mods.length}`);l.mods.forEach(id=>{const m=M(id);L.push(`  ${done(id)?'[x]':'[ ]'} ${id} ${m.t}${answered(id)?` (quiz ${correct(id)}/${m.quiz.length})`:''}`)})});return L.join('\n')};
+/* Completion form. Paste the form's link in url to show the Submit my completion button.
+   For a Google Form, also paste each question's entry id (from "Get pre-filled link") so the answers fill in by themselves. */
+const FORM={url:'',name:'',date:'',report:''};
+const formLink=()=>{if(!FORM.url)return '';if(!FORM.name)return FORM.url;const u=new URL(FORM.url);u.searchParams.set('usp','pp_url');u.searchParams.set(FORM.name,S.name||'');if(FORM.date)u.searchParams.set(FORM.date,nice(S.doneAt||today()));if(FORM.report)u.searchParams.set(FORM.report,report());return u.href};
+const mailLink=()=>'mailto:?subject='+encodeURIComponent(`OPC Training progress: ${S.name||'new hire'}`)+'&body='+encodeURIComponent(report());
 const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);say(msg)}catch(e){const a=$('copyBox');a.hidden=false;a.value=t;a.focus();a.select();say('Copy the selected text with Ctrl+C')}};
 const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
   $('view').innerHTML=`<div class="page mp"><div class="crumb">You</div><h1 style="font-size:clamp(32px,5vw,46px)">My progress</h1>
   <p class="lead" style="margin-top:10px">${all?'You finished the whole course.':`${n} of ${order.length} modules done. About ${Math.round(order.filter(x=>!done(x)).reduce((t,id)=>t+M(id).min,0)/30)/2} hours to go.`} Your progress is saved in this browser.</p>
   <h2>Your name</h2><label for="nm">Shown on your progress report and certificate</label><input type="text" id="nm" value="${esc(S.name||'')}" autocomplete="name" placeholder="First and last name">
-  ${all?`<div class="cert"><div class="crumb" style="margin:0">Goodwin Brothers</div><h2>Certificate of completion</h2><p>This certifies that</p><div class="who">${esc(S.name||'Enter your name above')}</div><p>completed all ${order.length} modules of OPC Training: Overview and Navigation, Baseline Development and Schedule Updating.</p><p style="margin-top:12px;color:var(--mute)">${esc(nice(S.doneAt||today()))}</p></div><p style="margin-top:10px;color:var(--mute);font-size:14px">Take a screenshot of the certificate, or copy your report below, and send it to your manager.</p>`:''}
+  ${all?`<div class="cert"><div class="crumb" style="margin:0">Goodwin Brothers</div><h2>Certificate of completion</h2><p>This certifies that</p><div class="who">${esc(S.name||'Enter your name above')}</div><p>completed all ${order.length} modules of OPC Training: Overview and Navigation, Baseline Development and Schedule Updating.</p><p style="margin-top:12px;color:var(--mute)">${esc(nice(S.doneAt||today()))}</p></div><div class="acts" style="justify-content:center"><button class="btn go" id="prCert">Print certificate</button>${FORM.url?`<a class="btn" id="subForm" href="${esc(formLink())}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Submit my completion</a>`:''}</div><p style="margin-top:10px;color:var(--mute);font-size:14px;text-align:center">Print it or save it as a PDF from the print window.${FORM.url?' Then submit your completion so your manager has it on record.':''}</p>`:''}
   <h2>By level</h2><div class="lv">${C.levels.map(l=>{const d=l.mods.filter(done).length;return `<div class="row"><b>${esc(l.name)}</b><div class="bar"><i style="width:${d/l.mods.length*100}%"></i></div><span>${d} of ${l.mods.length}</span></div>`}).join('')}</div>
   <h2>Send your progress to your manager</h2><p>Copies a short report listing every module and quiz score. Paste it into an email or Teams message.</p>
-  <div class="acts"><button class="btn go" id="cpRep">Copy progress report</button></div>
+  <div class="acts"><a class="btn go" id="mlRep" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Email my report</a><button class="btn" id="cpRep">Copy progress report</button></div><p style="font-size:14px;color:var(--mute)">Email my report opens your email app with the report filled in. Add your manager's address and send. If nothing opens, use Copy progress report instead.</p>
   <h2>Switching computers</h2><p>Copy your progress code here, then paste it on the My progress page in the other browser. The code holds only your course progress.</p>
   <div class="acts"><button class="btn" id="cpCode">Copy my progress code</button></div>
   <label for="inCode" style="margin-top:16px">Paste a progress code</label><textarea id="inCode" placeholder="Paste the code from your other computer"></textarea>
@@ -425,6 +431,9 @@ const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
   <div class="acts"><button class="btn" id="revBtn">${S.review?'Turn off reviewer mode':'Turn on reviewer mode'}</button><button class="btn" id="rstBtn">Reset my progress</button></div>
   </div>`;
   $('nm').addEventListener('input',e=>{S.name=e.target.value.trim();save();const w=document.querySelector('.cert .who');if(w)w.textContent=S.name||'Enter your name above'});
+  $('mlRep').onclick=e=>{e.currentTarget.href=mailLink()};
+  if($('prCert'))$('prCert').onclick=()=>{try{window.print()}catch(e){say('Printing is blocked here. Take a screenshot instead.')}};
+  if($('subForm'))$('subForm').onclick=e=>{e.currentTarget.href=formLink();if(!FORM.name)copy(report(),'Report copied. Paste it into the form.')};
   $('cpRep').onclick=()=>copy(report(),'Progress report copied. Paste it into an email.');
   $('cpCode').onclick=()=>copy('OPC1.'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,review:false})))),'Progress code copied');
   $('useCode').onclick=()=>{try{const t=$('inCode').value.trim().replace(/^OPC1\./,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.mods)throw 0;S={...o,review:S.review};save();drawRail();viewProgress();say('Progress restored')}catch(e){say('That code didn\'t work. Copy it again and paste the whole thing.')}};
