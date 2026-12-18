@@ -1,0 +1,142 @@
+Object.assign(window.COURSE.mods,{
+'3.1':{t:'Baselines and the update process',les:'Lessons 16, 19 and 21',min:35,
+ goals:['Explain the four baseline types','Save and name baselines the Goodwin way','Compare the schedule to a baseline','Describe the three steps of a weekly update'],
+ ideas:[['A baseline is a snapshot','It freezes the schedule at a moment so you can compare against it later. The live schedule keeps moving.'],['Original and current','The original baseline is the approved plan. The current baseline is last week\'s update, saved each week.'],['Weekly naming','Weekly baselines are named YYMMDD-W#, go in the update weekly category and are set as Current.'],['Three steps every week','Step 1: status what happened. Step 2: make elective revisions. Step 3: close out and save.']],
+ why:['A weekly baseline is a contemporaneous record: what everyone knew and agreed to at the time. That\'s the strongest evidence you can have if dates are ever disputed.','Comparing against last week shows exactly what changed. Comparing against the original shows how far the job has drifted from the plan.'],
+ vids:['2.05.05','2.05.06'],clip:'saving the weekly baseline and setting it current',
+ steps:[['Open Manage Baselines','Get there from the Baselines page, the Actions menu, or the Activities page toolbar.','Manage Baselines'],['Save a baseline','Name it YYMMDD-W# using the data date and week number, pick the update weekly category and type Current.','Save baseline dialog'],['Set the original','The first approved schedule gets type Original. Only admins change baselines after that.','Baseline type set to Original'],['Compare in CM views','CM01W compares to the original baseline. CM02W compares to the current baseline.','CM02W with baseline bars'],['Use the Schedule Comparison page','Pick two versions and see added, deleted and changed activities.','Schedule Comparison page'],['Follow the three steps','Status in Step 1, revise in Step 2, close out in Step 3. The Update checklist at the top of this site walks through them.','The three-step checklist']],
+ tips:[['Update every week','Weekly updates keep the record tight. Longer gaps make it harder to remember what happened.',''],['Daily reports feed the update','Actual dates and hours come from daily reports. Ask the field to fill them in fully.',''],['Level 2 can\'t change baselines','You can save and view them. Changing or deleting one is an admin task.','warn']],
+ slide:'baseline types and the three-step update',
+ prac:{intro:'Do these in your garage project.',items:['Save your finished garage schedule as the Original baseline','Save a second baseline named in the YYMMDD-W# format as Current','Open CM01W and CM02W and find the baseline bars','Open Schedule Comparison and compare the two baselines']},
+ quiz:[
+  ['What does the current baseline hold?',['The original bid','Last week\'s update','The owner\'s schedule','Nothing'],1,'It\'s saved every week at the end of the update.'],
+  ['Which name follows the weekly standard?',['Week 5','261204-W5','garage update','W5-2026'],1,'YYMMDD-W# using the data date and week number.'],
+  ['Which view compares against the original baseline?',['CM01W','CM02W','UP01W','RP01W'],0,'CM01W is the original. CM02W is the current.'],
+  ['What happens in Step 1?',['Elective changes','Statusing what actually happened','Pricing a change order','Saving the original baseline'],1,'Step 1 records progress. Changes come in Step 2.'],
+  ['Why are weekly baselines valuable later?',['They look nice','They\'re a contemporaneous record','They\'re required by Oracle','They speed up OPC'],1,'They show what was known and agreed at the time.']
+ ]},
+
+'3.2':{t:'Views, printing and sharing',les:'Lessons 17 and 19',min:35,
+ goals:['Tell workspace, project and personal views apart','Copy a workspace view to make your own','Print a clean schedule to PDF','Share a page or export to Excel'],
+ ideas:[['Three kinds of view','Workspace views end in W and are company standards. Project views end in P. Personal views carry your initials.'],['Two printouts','RP01W is the owner printout. RP02W is the subcontractor printout, with float hidden.'],['Print settings matter','Tabloid landscape, fit to one page wide, quarter-inch margins, repeated headings and row numbers.'],['Share, don\'t screenshot','The Share button sends a link that opens the same project and view.']],
+ why:['A clean, consistent printout is what owners and subs actually see. Standard views and print settings make every Goodwin schedule look the same and read the same.','Hiding float from subs keeps them focused on the dates you need, not the slack they think they have.'],
+ vids:['1.02.07','1.01.06'],clip:'printing RP01W to PDF',
+ steps:[['Pick the view','Open the Activities page and choose RP01W for the owner or RP02W for subs.','RP01W selected'],['Make your own copy if you need changes','Reset the workspace view first, then Save As a project or personal view.','Save As personal view'],['Open print setup','Set tabloid, landscape, fit to one page wide, quarter-inch margins, repeat headings and row numbers.','Print settings'],['Fill in the header and footer','Project, data date, print date, printed by, view and filter.','Header and footer fields'],['Save as PDF','In the browser print dialog, choose Save as PDF and turn on background graphics so bars print.','Background graphics on'],['Share or export','Use Share to send a link, or download to Excel for people who don\'t use OPC.','Share and Excel download']],
+ tips:[['Reset before copying','A workspace view may carry your unsaved tweaks. Reset first so your copy starts clean.',''],['Background graphics','Without it, Gantt bars disappear from the PDF.','warn'],['Ordinal dates on exports','Dates in Excel downloads may need formatting before you send them.','']],
+ slide:'view types and print settings',
+ prac:{intro:'Do these in your garage project.',items:['Open RP01W and RP02W and find what\'s different','Reset BL01W and save a personal copy with your initials','Print RP01W to PDF with the Goodwin print settings','Share a link to your view with a classmate','Download the activities to Excel']},
+ quiz:[
+  ['A view ending in P is a…',['Workspace view','Project view','Personal view','Printout'],1,'W is workspace, P is project, initials are personal.'],
+  ['Which printout hides float?',['RP01W','RP02W','UP01W','BL01W'],1,'RP02W is for subcontractors.'],
+  ['Your PDF has no Gantt bars. What\'s missing?',['Fit to page','Background graphics','Row numbers','Landscape'],1,'Turn on background graphics in the print dialog.'],
+  ['What should you do before copying a workspace view?',['Delete it','Reset it','Rename it','Print it'],1,'Reset clears unsaved tweaks.'],
+  ['Someone needs the schedule but has no OPC. What do you send?',['A Share link','A PDF or Excel download','Your password','Nothing'],1,'Share links need OPC. PDFs and Excel don\'t.']
+ ]},
+
+'3.3':{t:'Entering actuals',les:'Lessons 18 and 19',min:40,pic:'actuals',
+ goals:['Status activities that finished, are in progress, or didn\'t start','Use remaining duration and expected finish correctly','Enter actuals in UP01W','Avoid the common statusing mistakes'],
+ why:['Actuals are the facts of the job. Getting them right is what makes everything after them, from the critical path to the forecast finish, trustworthy.','The progress spotlight in UP01W shows the activities that should have moved since last week, so nothing gets skipped.'],
+ vids:['2.08.01'],clip:'entering actuals in UP01W',
+ steps:[['Open UP01W','On the Activities page, switch to the schedule input view, UP01W.','UP01W on the Activities page'],['Check the spotlight','The yellow spotlight shows last week. Work through every activity inside it.','Progress spotlight'],['Finished activities','Enter the actual start and actual finish. Remaining drops to zero on its own.','Actual start and finish entered'],['In-progress activities','Enter the actual start and the remaining duration from the field.','Remaining duration entered'],['Committed dates','For a fixed date more than a week out, like a submittal review, use expected finish instead of remaining duration.','Expected finish entered'],['Didn\'t start','Leave it blank. Note why in a discussion so you can deal with it in Step 2.','Discussion explaining a slip'],['Move the data date and schedule','Set the new data date and press F9, then Enter.','Schedule dialog with new data date']],
+ tips:[['Actuals can\'t be in the future','Actual dates must be before the data date.','warn'],['Remaining counts from the data date','Two days remaining means two working days after the data date.',''],['Don\'t fix logic in Step 1','Adding predecessors or constraints is a Step 2 change.','warn'],['Ask the field','Use daily reports and the foremen\'s turnaround form, not a guess from the office.','']],
+ slide:'Update Step 1 sequence',
+ prac:{intro:'Enter these in your garage project in UP01W. Check each one off once it\'s in OPC.',cols:['Activity','Actual start','Actual finish','What\'s left'],num:[1,2],rows:[
+  ['Prepare and submit concrete mix design','24 Aug','3 Sep','Done'],
+  ['Review and approve mix design','4 Sep','','Expected finish 17 Sep'],
+  ['Mobilization','25 Aug','2 Sep','Done'],
+  ['Install erosion control, clear and grub','26 Aug','','1 day remaining'],
+  ['Excavate foundation','3 Sep','','3 days remaining']]},
+ quiz:[
+  ['An activity finished last week. What do you enter?',['Remaining duration','Actual start and actual finish','Expected finish','Nothing'],1,'Both actual dates mark it complete.'],
+  ['An activity is half done. What do you enter?',['Actual finish','Actual start and remaining duration','A constraint','A new predecessor'],1,'Actual start plus what\'s left from the field.'],
+  ['When do you use expected finish?',['Always','For committed dates more than a week out','Never','For milestones only'],1,'Like an owner review with a known date.'],
+  ['An activity didn\'t start. What do you do in Step 1?',['Add a constraint','Leave it blank and note why','Delete it','Give it an actual start anyway'],1,'OPC moves it to the data date. Fixes come in Step 2.'],
+  ['Can an actual date be after the data date?',['Yes','No','Only for milestones','Only with admin rights'],1,'Actuals are history, so they come before the data date.'],
+  ['What does the yellow spotlight in UP01W show?',['Critical activities','Last week\'s window','Constraints','Resources'],1,'Everything inside it should be checked.']
+ ]},
+
+'3.4':{t:'Scheduling and auditing the update',les:'Lessons 18, 20 and 21',min:35,
+ goals:['Schedule with the right data date','Read the log for update problems','Fix out-of-sequence progress','Analyze the critical path and variances'],
+ ideas:[['Data date at midnight','The data date is the start of the day, so work done that day hasn\'t happened yet.'],['Out-of-sequence progress','An activity started before its predecessor finished. The health check flags it.'],['Retained logic','Goodwin schedules with retained logic, so remaining work still waits on unfinished predecessors.'],['Variance tells the story','CM02W shows finish variance against last week. Negative means it slipped.']],
+ why:['Statusing without auditing hides problems. A quick look at the log and health check catches bad actuals before anyone sees the printout.','The critical path and variances are what you explain in the narrative. They tell the owner what changed and why.'],
+ vids:['2.05.03','2.11.01','2.08.03'],clip:'finding and fixing out-of-sequence progress',
+ steps:[['Set the data date','In the schedule dialog, set the new data date to midnight at the start of the update day.','Data date in the schedule dialog'],['Schedule with the log','Turn on the scheduling log, schedule, and read the warnings.','Scheduling log warnings'],['Run the health check','Look at out-of-sequence and invalid progress counts.','Health check update metrics'],['Fix out-of-sequence','Check the actuals first. If they\'re right, adjust the logic, usually with a finish-to-finish.','Out-of-sequence activity'],['Filter to the critical path','See what drives the finish now.','Critical filter after update'],['Check variance in CM02W','Sort by finish variance. Make a personal filter for negative variance.','Negative variance filter']],
+ tips:[['Invalid progress','Actual dates after the data date or remaining work before it show up as invalid. Fix them before going on.','warn'],['Retained logic vs. progress override','Retained logic is the Goodwin standard. Don\'t switch it.',''],['Write it down','Note what changed on the critical path for the narrative.','']],
+ slide:'update audit steps',
+ prac:{intro:'Audit your garage update.',items:['Schedule with the new data date and the log on','Read the log warnings','Run the health check and find out-of-sequence activities','Filter to the critical path','Make a personal negative-variance filter on a personal copy of CM02W']},
+ quiz:[
+  ['When is the data date?',['End of the day','Midnight at the start of the day','Noon','Whenever you schedule'],1,'Work that day hasn\'t happened yet.'],
+  ['What is out-of-sequence progress?',['A finished milestone','Work that started before its predecessor finished','A deleted activity','A constraint'],1,'The health check flags it.'],
+  ['Which scheduling option does Goodwin use?',['Progress override','Retained logic','Actual dates','None'],1,'Remaining work still waits on unfinished predecessors.'],
+  ['Where do you see finish variance against last week?',['CM01W','CM02W','RP02W','BL03W'],1,'CM02W compares to the current baseline.'],
+  ['The health check shows invalid progress. What first?',['Ignore it','Check the actual dates','Delete the activity','Add constraints'],1,'Bad actuals are the usual cause.']
+ ]},
+
+'3.5':{t:'Updating resources',les:'Lessons 18 and 19',min:30,
+ goals:['Enter actual hours from daily reports','Forecast remaining hours','Read resource histograms','Switch duration types for updating'],
+ ideas:[['UP02W for resources','The resource input view shows each assignment\'s actual, remaining and at-completion units.'],['At completion = actual + remaining','Enter actuals and adjust remaining, and the total follows.'],['Histograms show demand','Project Usage shows hours or FTEs by week and flags over-allocation.'],['Different duration type now','During updates, use fixed duration and units so hours you enter stay put.']],
+ why:['Tracking hours shows whether crews are running over or under the plan long before the job is done.','A forecast of remaining hours tells the field how many people they\'ll need over the next few weeks.'],
+ vids:[],clip:'entering actual hours in UP02W',
+ steps:[['Open UP02W','On the Activities page, switch to the resource input view.','UP02W'],['Enter actual units','Use the hours from daily reports for each assignment.','Actual units column'],['Adjust remaining','Update remaining units per time or remaining units based on the field forecast.','Remaining units'],['Check at completion','Make sure actual plus remaining makes sense against the plan.','At completion units'],['Open Project Usage','Look at the histogram in hours or FTE and look for over-allocation.','Project Usage histogram'],['Check the duration type','Make sure in-progress activities use fixed duration and units during updates.','Duration type column']],
+ tips:[['Hours from daily reports','The office shouldn\'t guess hours. Use what the field logged.',''],['Over-allocation is a conversation','Red bars mean talk with the superintendent, not just level the schedule.',''],['Duration type changes behavior','The wrong type can change hours when you change remaining duration.','warn']],
+ slide:'resource update fields',
+ prac:{intro:'Update resources on your garage project.',items:['Open UP02W','Enter actual hours for two assignments','Adjust remaining units on one in-progress assignment','Open Project Usage and find the busiest week','Check duration types on in-progress activities']},
+ quiz:[
+  ['At completion units equal…',['Actual only','Actual plus remaining','Planned only','Remaining minus actual'],1,'Actual plus remaining.'],
+  ['Where do actual hours come from?',['A guess','Daily reports','The owner','The baseline'],1,'Use what the field logged.'],
+  ['Which view is for resource updating?',['UP01W','UP02W','BL01W','RP01W'],1,'UP02W is resource input.'],
+  ['What duration type do you use during updates?',['Fixed duration and units','Fixed units per time','Anything','Fixed units only'],0,'It keeps the hours you enter in place.'],
+  ['Where do you see over-allocation?',['Project Usage histograms','Risk register','Preferences','Baselines'],0,'Usage shows demand by week.']
+ ]},
+
+'3.6':{t:'Look-ahead and closing the update',les:'Lessons 19, 20 and 21',min:35,
+ goals:['Build a look-ahead filter','Collect the update from the field','Get buy-off on the plan','Close the update and save the baseline'],
+ ideas:[['Look-ahead window','One week back and three weeks forward, plus anything in progress. Set to Any.'],['Twice the update period','A weekly update gets at least a two-week look-ahead. Goodwin uses more.'],['Turnaround form','A printout with yellow columns for the field to fill in actual dates and remaining.'],['Should, can, will, did','Buy-off means the people doing the work agree they can and will do it.']],
+ why:['The look-ahead is the part of the schedule the field actually uses. It turns the plan into this week\'s work.','Closing the update the same way every week means nothing gets missed and the record stays clean.'],
+ vids:['2.08.04'],clip:'building the look-ahead filter',
+ steps:[['Build the look-ahead filter','Start from one week back, finish to three weeks forward, or in progress. Set the filter to Any.','Look-ahead filter'],['Print the turnaround form','Print the look-ahead with yellow columns for actual dates and remaining.','Turnaround form'],['Collect the update','Interview the foreman, get a marked-up PDF, or import from Excel.','Marked-up turnaround form'],['Get buy-off','Walk through the next few weeks with the field. Should, can, will, did.','Look-ahead meeting'],['Decide on Step 2','Changes needed? Make a scenario for Step 2. None? Close out.','Scenario decision'],['Save and send','Save the weekly baseline as Current and send the owner printout.','Save baseline as Current']],
+ tips:[['Include in-progress work','Long activities that started weeks ago still belong on the look-ahead.',''],['Make it the field\'s plan','A look-ahead the foremen didn\'t agree to won\'t happen.',''],['Don\'t skip the baseline save','Without it, next week has nothing to compare against.','warn']],
+ slide:'look-ahead and close-out',
+ prac:{intro:'Close your garage update.',items:['Build a look-ahead filter with the Goodwin window','Print the turnaround form to PDF','Fill it in for two activities and enter them','Save the weekly baseline as Current','Print RP01W for the owner']},
+ quiz:[
+  ['What window does the Goodwin look-ahead cover?',['Next week only','One week back to three weeks forward, plus in progress','The whole job','Last month'],1,'And it\'s set to Any.'],
+  ['How long should a look-ahead be?',['Same as the update period','At least twice the update period','One day','Six months'],1,'Weekly updates need at least two weeks.'],
+  ['What\'s the turnaround form?',['A change order','A printout with yellow columns for field updates','A risk form','A timesheet'],1,'The field fills in actuals and remaining.'],
+  ['What closes the update?',['Deleting old baselines','Saving the weekly baseline as Current','Emailing the PM','Leveling resources'],1,'Then send the owner printout.'],
+  ['What does buy-off mean?',['The owner paid','The field agrees they can and will do the work','The PM signed','Nothing'],1,'Should, can, will, did.']
+ ]},
+
+'3.7':{t:'Elective revisions and scenarios',les:'Lessons 20 and 21',min:35,
+ goals:['Use a scenario for Step 2 changes','Make recovery changes cleanly','Copy and rename work with find and replace','Fix out-of-sequence logic properly'],
+ ideas:[['Scenario first','Before any Step 2 change, create a scenario so you can compare and back out.'],['Change the current schedule','Once the changes are agreed, make them in the current schedule.'],['Recovery','Show how you\'ll recover lost time, using the same compression order as optimizing.'],['Allowances need notes','Any allowance gets a discussion note saying what it\'s for.']],
+ why:['Step 2 is where the plan changes on purpose. Doing it in a scenario keeps Step 1 facts separate from choices.','Clean revisions are easier to explain to an owner and easier to defend later.'],
+ vids:['2.05.04','2.08.06'],clip:'creating a scenario for Step 2',
+ steps:[['Create a scenario','Name it like UMW03.1, then .2 and .3 for other options.','Create scenario'],['Make the change','Add activities, change logic or durations in the scenario.','Scenario with a change'],['Compare','Compare the scenario to the current schedule to see the effect.','Scenario comparison'],['Copy work with find and replace','Copy a WBS element and use find and replace on names, one at a time.','Find and replace'],['Remove progress from copies','Copied activities may carry actuals. Clear them.','Remove progress'],['Apply the agreed change','Make the agreed change in the current schedule and note it.','Change noted in a discussion']],
+ tips:[['Never Replace All','Replace one at a time so you don\'t rename the wrong things.','warn'],['Out-of-sequence fix','Use a finish-to-finish so the remaining work still waits.',''],['One scenario per option','Keep options separate so you can compare them.','']],
+ slide:'Step 2 elective revisions',
+ prac:{intro:'Make a Step 2 change in your garage project.',items:['Create a scenario named UMW03.1','Add a recovery change in the scenario','Compare it to the current schedule','Copy a WBS element and rename with find and replace one at a time','Remove progress from the copied activities']},
+ quiz:[
+  ['What do you make before Step 2 changes?',['A new project','A scenario','A baseline only','A filter'],1,'Scenarios let you compare and back out.'],
+  ['Which name follows the scenario standard?',['Option A','UMW03.1','Scenario new','Test'],1,'UMW03.1, .2, .3.'],
+  ['Why never Replace All?',['It\'s slow','It can rename things you didn\'t mean to','It\'s admin only','It deletes activities'],1,'Replace one at a time.'],
+  ['What goes with every allowance?',['A constraint','A discussion note','A resource','A baseline'],1,'Say what it\'s for.'],
+  ['Copied activities show actuals. What do you do?',['Leave them','Remove progress','Delete the WBS','Add lags'],1,'Copies shouldn\'t carry old progress.']
+ ]},
+
+'3.8':{t:'Change management and impact',les:'Lesson 21',min:40,
+ goals:['Set up the change management WBS','Insert a change from the CMAR template','Measure a change\'s schedule impact','Explain concurrent delay and extended general conditions'],
+ ideas:[['CM WBS under milestones','Change management lives in a CM element right below the milestones.'],['Three phases','Each change has phases from identification through approval and the work itself.'],['Point of impact','A milestone marks where the change hits the schedule.'],['Impact before pricing','Know the time impact before you price the change.']],
+ why:['A change that isn\'t in the schedule can\'t be measured. Putting it in the CM WBS shows the impact and protects Goodwin\'s right to time.','Extended general conditions cost money. Knowing the impact before pricing makes sure that cost is included.'],
+ vids:[],clip:'adding a change from the CMAR template',
+ steps:[['Create the CM WBS','Add a CM element under the milestones.','CM WBS element'],['Add the change','Use Add WBS from Project, pick the CMAR template and keep the source IDs.','Add WBS from Project'],['Fill in durations','Give each phase a realistic duration.','Change activities with durations'],['Add the point of impact','A milestone where the change affects the work.','Point of impact milestone'],['Tie it in within a scenario','Link the change to the affected work in a scenario and schedule.','Change tied in'],['Measure and price','Compare finish dates. Include extended general conditions in the price.','Impact comparison']],
+ tips:[['Can\'t do it in a scenario','Add WBS from Project only works in the current schedule. Add first, then tie in within a scenario.','warn'],['Concurrent delay','If two delays overlap, the impact is shared. Document both.',''],['Keep the IDs','Retaining the template IDs keeps every change consistent.','']],
+ slide:'change management steps',
+ prac:{intro:'Add a change to your garage project.',items:['Create the CM WBS under milestones','Add a change from the CMAR template keeping source IDs','Give the phases durations and add a point of impact milestone','Tie it in within a scenario and schedule','Compare the finish date to the current schedule']},
+ quiz:[
+  ['Where does the CM WBS go?',['At the bottom','Right under milestones','In a separate project','Under punch list'],1,'Right below the milestones.'],
+  ['Which template do you use for changes?',['Template 0','CMAR','BL01W','RP01W'],1,'CM01 uses the CMAR template.'],
+  ['Can you Add WBS from Project inside a scenario?',['Yes','No','Only admins','Only on weekends'],1,'Add it in the current schedule, then tie it in within a scenario.'],
+  ['When should you know the time impact?',['After pricing','Before pricing','Never','At closeout'],1,'Impact first so the price includes time costs.'],
+  ['What is concurrent delay?',['One delay','Two delays that overlap','A late sub','A holiday'],1,'Document both delays.']
+ ]}
+});

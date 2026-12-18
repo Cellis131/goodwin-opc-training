@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodwin Brothers OPC Training</title>
+<meta name="claude:search" content="A self-paced onboarding course for Oracle Primavera Cloud scheduling at a construction company. Learners work through 26 short modules in three levels, each with an overview, video links, step-by-step instructions, hands-on practice checklists and a quiz that unlocks the next module. Includes search, a weekly update checklist, reference pages, a progress report to copy and a completion certificate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday learning: calm, clear, a field manual you actually use
+   IDEA a printed schedule sheet: Gantt bars, the blue data date line, the yellow progress spotlight
+   PICTURE per module: key ideas, or a live mini-Gantt where the module is about statusing
+   COLOUR white ground, OPC actual-blue lead, spotlight yellow accent, critical red for warnings
+   TYPE Barlow 700 display + Inter text
+   LAYOUT course rail left, module in five short parts right; phone: menu button, then title, parts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141b);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#566170,#9aa6b5);--line:light-dark(#dde3ea,#263040);--panel:light-dark(#f4f7fb,#161c25);--blue:light-dark(#1d5fd1,#5b93f0);--blue-2:light-dark(#e6eefc,#16233a);--red:light-dark(#c8202f,#ff6b74);--green:light-dark(#22894f,#4cc382);--spot:light-dark(#ffe27a,#4a3f12);--spot-ink:light-dark(#5a4500,#ffe27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:12px max(16px,3vw);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5;min-height:69px}
+.top .grow{flex:1;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.top b{font-family:Barlow,sans-serif;font-size:19px;white-space:nowrap}
+.top .sub{color:var(--mute);font-size:14px;white-space:nowrap}
+.menu-btn{display:none}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.note{background:var(--spot);color:var(--spot-ink);font-size:14px;padding:8px max(16px,3vw);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.note span{flex:1 1 320px}
+.note button{background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer;color:inherit;font-size:14px}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
+.rail{position:sticky;top:69px;max-height:calc(100vh - 69px);overflow-y:auto;border-right:1px solid var(--line);padding:18px 14px 40px;background:var(--panel)}
+.rail h3{font-size:15px;margin:18px 8px 6px}
+.rail h3:first-child{margin-top:0}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail li a{display:grid;grid-template-columns:2.6em minmax(0,1fr) 18px;gap:6px;align-items:start;border-radius:8px;padding:8px;font-size:14px;line-height:1.35;color:var(--ink);text-decoration:none}
+.rail li a:hover{background:var(--blue-2)}
+.rail li a.on{background:var(--blue);color:#fff;font-weight:600}
+.rail li a.lock{color:var(--mute)}
+.rail .num{font-variant-numeric:tabular-nums}
+.rail svg{margin-top:1px}
+.rail .ok{color:var(--green)}
+.rail a.on .ok{color:#fff}
+.rail .meter{height:6px;border-radius:3px;background:var(--line);margin:2px 8px 6px;overflow:hidden}
+.rail .meter i{display:block;height:100%;background:var(--green);transition:width .3s}
+.find{position:relative;margin:0 0 16px}
+.find input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:16px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.hits{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rail .hits a{display:block;border-radius:8px;padding:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
+.hits a:hover{background:var(--blue-2)}
+.hits b{display:block}.hits small{color:var(--mute)}
+.hits mark{background:var(--spot);color:var(--spot-ink);border-radius:2px}
+.rail .mine a{grid-template-columns:2.6em minmax(0,1fr)}
+.short{display:none}
+@media(max-width:860px){.shell{display:block}.menu-btn{display:block}.rail{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.rail.open{display:block}.top .sub{display:none}}
+@media(max-width:480px){.long{display:none}.short{display:inline}.top{gap:8px}.top b{white-space:normal;font-size:17px;line-height:1.1;display:block}.top .btn{padding:0 10px}}
+</style>
+<header class="top">
+  <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="rail">Menu</button>
+  <div class="grow"><b><span class="long">Goodwin Brothers </span>OPC Training</b><span class="sub" id="overall"></span></div>
+  <a class="btn" id="myBtn" href="#progress" style="display:inline-flex;align-items:center;text-decoration:none"><span class="long">My progress</span><span class="short">Progress</span></a>
+  <button class="btn go" id="ckOpen"><span class="long">Update checklist</span><span class="short">Checklist</span></button>
+</header>
+<div class="note" id="revNote" hidden><span>Reviewer mode: every module is unlocked and the screenshot, clip and slide placeholders are showing. Learners don't see this.</span><button id="reviewOff">Turn off reviewer mode</button></div>
+
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Course outline"><div class="find" role="search"><input id="q" type="search" placeholder="Search the course" aria-label="Search the course" autocomplete="off"></div><div id="outline"></div></nav>
+<main id="view"><p style="padding:40px">Loading course…</p></main>
+</div>
+
+<style>
+.page{max-width:1040px;padding:clamp(22px,3.5vw,40px) max(16px,4vw) 60px}
+.crumb{color:var(--mute);font-size:14px;margin-bottom:8px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px 28px;align-items:end}
+.head h1{font-size:clamp(32px,5vw,46px);text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mute);font-size:14px;margin-top:10px}
+.prog .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.prog p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.parts{display:flex;gap:6px;margin:24px 0 26px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.parts button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 14px 0 6px;cursor:pointer;font-size:14px;white-space:nowrap;color:var(--mute)}
+.parts button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-style:normal;font-weight:700;color:var(--ink);font-size:14px}
+.parts button[aria-current=step]{border-color:var(--blue);color:var(--ink);font-weight:600}
+.parts button[aria-current=step] i{background:var(--blue);color:#fff}
+.parts button.done i{background:var(--green);color:#fff}
+.part h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.nav{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:640px){.head{grid-template-columns:1fr}.parts button span{display:none}.parts button{padding:0 6px}.parts button[aria-current=step] span{display:inline}.parts button[aria-current=step]{padding-right:14px}}
+.goals{padding:16px 20px;border:1px solid var(--line);border-radius:12px}
+.goals p{margin:0 0 4px;font-weight:600}
+.goals ul{margin:0;padding-left:20px;font-size:15px;columns:2 260px;column-gap:32px}
+.goals li{break-inside:avoid}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.ideas div{border-radius:12px;padding:16px;background:var(--blue-2);border-top:4px solid var(--blue)}
+.ideas h3{font-size:19px;margin-bottom:6px}
+.ideas p{margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.why p{margin:0 0 12px;max-width:68ch}
+.media{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.ph{border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;padding:14px;color:var(--mute);font-size:14px;background:var(--panel);min-height:110px}
+.ph b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.ph.wide{aspect-ratio:16/9}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--blue-2);color:var(--blue);justify-self:start}
+.tag.todo{background:var(--spot);color:var(--spot-ink)}
+.vid{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.vid:hover{border-color:var(--blue)}
+.vid .play{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.vid small{display:block;color:var(--mute)}
+.none{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) 240px;gap:4px 16px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Barlow,sans-serif;font-size:17px}
+.steps h3{font-size:18px;margin-bottom:4px}
+.steps p{margin:0;font-size:15px}
+.steps .ph{min-height:96px;padding:10px}
+.steps.bare>li{grid-template-columns:40px minmax(0,1fr)}
+@media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .ph{grid-column:2}}
+.std{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:28px}
+.std div{border-radius:12px;padding:14px 16px;background:var(--blue-2)}
+.std div.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.std h3{font-size:17px;margin-bottom:4px}
+.std p{margin:0;font-size:15px}
+.slide{margin-top:12px}
+.prac{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prac .intro{padding:14px 16px;background:var(--panel);font-size:15px}
+.prac .intro p{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+td input,.tasks input{width:22px;height:22px;accent-color:var(--green);cursor:pointer;margin:0;flex:none}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-top:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;font-size:14px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}}
+.quiz{display:grid;gap:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px}
+.q h3{font-size:17px;margin-bottom:10px;font-family:Inter,sans-serif;font-weight:600;line-height:1.4}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button:disabled{cursor:default}
+.opts button.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg))}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.fb{margin:10px 0 0;font-size:15px}
+.done-card{margin-top:16px;border-radius:12px;padding:16px;background:color-mix(in srgb,var(--green) 14%,var(--bg));border:1px solid var(--green)}
+.done-card h3{font-size:20px;margin-bottom:4px}
+.done-card p{margin:0}
+.need{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--panel);font-size:15px}
+.need ul{margin:6px 0 0;padding-left:20px}
+.mp h2{font-size:24px;margin:32px 0 10px}
+.mp .lv{display:grid;gap:10px}
+.mp .row{display:grid;grid-template-columns:minmax(0,1fr) 140px 70px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mp .row .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.mp .row .bar i{display:block;height:100%;background:var(--green)}
+.mp .row span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+.mp label{display:block;font-weight:600;margin-bottom:6px}
+.mp input[type=text],.mp textarea{width:100%;max-width:480px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:16px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.mp textarea{min-height:90px;max-width:100%;font-size:14px}
+.mp .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.mp p{max-width:68ch}
+.cert{margin-top:24px;border:3px double var(--blue);border-radius:14px;padding:clamp(22px,4vw,40px);text-align:center;background:var(--blue-2)}
+.cert h2{font-size:clamp(26px,4vw,38px);margin:6px 0}
+.cert .who{font-family:Barlow,sans-serif;font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--blue);margin:8px 0}
+.cert p{margin:4px auto}
+@media(max-width:600px){.mp .row{grid-template-columns:minmax(0,1fr) 60px}.mp .row .bar{display:none}}
+.locked{border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:24px;background:var(--panel)}
+.locked h2{font-size:26px;margin-bottom:8px}
+.locked p{margin:0 0 16px;max-width:60ch}
+.ref h2{font-size:24px;margin:30px 0 10px}
+.ref p.lead{max-width:70ch;margin:10px 0 0}
+.ref ol.big{padding-left:24px;display:grid;gap:8px;max-width:72ch}
+.ref dl{display:grid;grid-template-columns:minmax(140px,220px) minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
+.ref dt,.ref dd{margin:0;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ref dt{font-weight:600}
+@media(max-width:600px){.ref dl{grid-template-columns:1fr}.ref dt{border-bottom:0;padding-bottom:0}}
+</style>
+<style>
+.pic{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--panel)}
+.tabs button{min-height:52px;border:0;background:none;cursor:pointer;font-weight:600;font-size:15px;padding:8px 10px;border-bottom:3px solid transparent;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue);background:var(--bg)}
+.gantt{padding:16px 18px 6px;display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr);gap:0 14px}
+.scale{position:relative;height:28px;font-size:13px;color:var(--mute)}
+.scale span{position:absolute;bottom:6px;transform:translateX(-50%);white-space:nowrap}
+.scale span:first-child{transform:none}
+.scale span:last-child{transform:translateX(-100%)}
+.scale span.ddl{color:var(--blue);font-weight:700}
+.lab{font-size:14px;display:flex;align-items:center;min-height:46px;line-height:1.3;padding:4px 0;color:var(--mute)}
+.lab.on{color:var(--ink);font-weight:600}
+.track{position:relative;min-height:46px;border-top:1px solid var(--line);transition:opacity .3s}
+.spot{position:absolute;top:0;bottom:0;left:0;background:var(--spot);opacity:.55}
+.dd{position:absolute;top:0;bottom:0;width:2px;background:var(--blue)}
+.b{position:absolute;top:50%;height:18px;margin-top:-9px;border-radius:3px}
+.b.act{background:var(--blue)}.b.rem{background:var(--green)}.b.crit{background:var(--red)}
+.b.plan{background:none;border:2px dashed var(--mute);height:22px;margin-top:-11px}
+.fields{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:10px 18px 18px;border-top:1px solid var(--line)}
+.fields h3{font-size:20px;margin-bottom:6px}
+.fields p{margin:0;font-size:15px}
+.fl{display:grid;gap:8px;align-content:start}
+.fl div{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:15px}
+.fl div b{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.fl div.no{color:var(--mute);border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);padding:0 18px 16px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.ln{width:3px;height:14px;border-radius:0}
+@media(max-width:640px){.gantt{grid-template-columns:96px minmax(0,1fr);gap:0 10px;padding:14px 12px 6px}.fields{grid-template-columns:1fr;padding:10px 12px 16px}.legend{padding:0 12px 14px}.tabs button{font-size:14px}}
+.dlg{position:fixed;inset:0;background:rgba(10,14,20,.5);display:none;place-items:center;padding:16px;z-index:20}
+.dlg.open{display:grid}
+.card{background:var(--bg);border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;padding:22px}
+.card h2{font-size:26px;margin-bottom:4px}
+.card>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.card ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px}
+.card .x{float:right;margin-left:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw}
+.toast.on{opacity:1}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+  <div class="card">
+    <button class="btn x" id="ckClose">Close</button>
+    <h2 id="ckTitle">Weekly Update Checklist</h2>
+    <p>Step 1, the as-built. Same order every week.</p>
+    <ol id="ckList"></ol>
+    <p style="margin-top:14px">Changes found at the end? Save a scenario and go to Step 2. No changes? Save the update baseline and you're done. <a href="#r-1" id="ckFull">Full checklist with Steps 2 and 3</a></p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="c1.js"></script>
+<script src="c2.js"></script>
+<script src="c3.js"></script>
+<script src="ref.js"></script>
+<script>
+{
+const C=window.COURSE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!C||!C.mods){$('view').innerHTML='<p style="padding:40px">The course content didn\'t load. Refresh the page to try again.</p>';throw new Error('content missing')}
+const KEY='opc-course-v1';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+if(!S.mods)S={mods:{},review:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ms=id=>S.mods[id]||(S.mods[id]={prac:{},quiz:{},seen:[],part:0});
+
+const order=C.levels.flatMap(l=>l.mods);
+const M=id=>C.mods[id];
+const hashOf=id=>(id[0]==='R'?'r-':'m-')+id.replace(/^R/,'').replace('.','-');
+const idOf=h=>{h=h.replace('#','');if(h.startsWith('m-'))return h.slice(2).replace('-','.');if(h.startsWith('r-'))return 'R'+h.slice(2);return null};
+const perm=(key,n)=>{let h=2166136261;for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){h=Math.imul(h^(h>>>13),1597334677)>>>0;const r=h%(k+1);[a[k],a[r]]=[a[r],a[k]]}return a};
+const pracCount=m=>m.prac?(m.prac.rows||m.prac.items).length:0;
+const pass=m=>Math.ceil(m.quiz.length*0.8);
+const pracDone=id=>{const m=M(id),s=ms(id);for(let i=0;i<pracCount(m);i++)if(!s.prac[i])return false;return true};
+const answered=id=>Object.keys(ms(id).quiz).length;
+const correct=id=>Object.entries(ms(id).quiz).filter(([i,p])=>M(id).quiz[i][2]===p).length;
+const done=id=>pracDone(id)&&answered(id)===M(id).quiz.length&&correct(id)>=pass(M(id));
+const unlocked=id=>{if(id[0]==='R'||S.review)return true;const i=order.indexOf(id);return i<=0||done(order[i-1])};
+const hrs=Math.round(order.reduce((t,id)=>t+M(id).min,0)/30)/2;
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const nice=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})};
+const levelOf=id=>C.levels.find(l=>l.mods.includes(id));
+
+const ICON={done:'<svg class="ok" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',lock:'<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
+let cur=null;
+const drawRail=()=>{
+  const lv=C.levels.map(l=>{const n=l.mods.filter(done).length;const p=Math.round(n/l.mods.length*100);
+    return `<h3>${esc(l.name)}</h3>${l.mods.length>1?`<div class="meter" title="${n} of ${l.mods.length} done"><i style="width:${p}%"></i></div>`:''}<ul>${l.mods.map(id=>{const m=M(id),u=unlocked(id),d=done(id),on=id===cur;
+      return `<li><a href="#${hashOf(id)}" class="${on?'on':''} ${u?'':'lock'}"${on?' aria-current="page"':''} aria-label="${esc(id+' '+m.t+(d?', completed':u?'':', locked'))}"><span class="num">${id}</span><span>${esc(m.t)}</span>${d?ICON.done:u?'<span></span>':ICON.lock}</a></li>`}).join('')}</ul>`}).join('');
+  const refs=`<h3>Reference</h3><ul>${C.refOrder.map(id=>`<li><a href="#${hashOf(id)}" class="${id===cur?'on':''}"><span class="num">${id}</span><span>${esc(C.refs[id].t)}</span><span></span></a></li>`).join('')}</ul>`;
+  const mine=`<h3>You</h3><ul class="mine"><li><a href="#progress" class="${cur==='progress'?'on':''}"><span class="num">✓</span><span>My progress and certificate</span></a></li></ul>`;
+  if(!$('q').value.trim())$('outline').innerHTML=lv+refs+mine;
+  const n=order.filter(done).length;$('overall').textContent=`${n} of ${order.length} modules complete · about ${hrs} hours in all`;
+  $('revNote').hidden=!S.review;
+};
+
+const toast=$('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+const dlg=$('dlg');
+$('ckList').innerHTML=C.checklist.step1.map(s=>`<li>${esc(s)}</li>`).join('');
+const openCk=()=>{dlg.classList.add('open');$('ckClose').focus()};
+const closeCk=()=>{dlg.classList.remove('open');$('ckOpen').focus()};
+$('ckOpen').onclick=openCk;$('ckClose').onclick=closeCk;$('ckFull').onclick=()=>closeCk();
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeCk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))closeCk()});
+$('menuBtn').onclick=()=>{const o=$('rail').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
+$('rail').addEventListener('click',e=>{if(e.target.closest('a')&&$('q').value){$('q').value='';drawRail()}if(e.target.closest('a')&&innerWidth<=860){$('rail').classList.remove('open');$('menuBtn').setAttribute('aria-expanded',false)}});
+$('reviewOff').onclick=()=>{S.review=false;save();route();say('Reviewer mode off: modules unlock in order')};
+
+const PARTS=['Overview','Why and watch','Step by step','Practice','Quiz'];
+const play='<span class="play"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="#fff"/></svg></span>';
+
+const viewModule=id=>{
+  const m=M(id),l=levelOf(id);
+  if(!unlocked(id)){const prev=order[order.indexOf(id)-1];
+    $('view').innerHTML=`<div class="page"><div class="crumb">${esc(l.name)} · Module ${id}</div><h1 style="font-size:clamp(32px,5vw,46px)">${esc(m.t)}</h1><div class="locked"><h2>This module is locked</h2><p>Finish ${prev} ${esc(M(prev).t)} first. Each module opens when the one before it is complete.</p><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#${hashOf(prev)}">Go to ${prev}</a></div></div>`;return}
+  const s=ms(id);
+  const vids=(m.vids||[]).map(v=>C.videos[v]).filter(Boolean);
+  $('view').innerHTML=`<div class="page">
+  <div class="crumb">${esc(l.name)} · Module ${id}</div>
+  <div class="head"><div><h1>${esc(m.t)}</h1><div class="meta"><span>About ${m.min} minutes</span><span>From ${esc(m.les)}</span></div></div>
+  <div class="prog"><div class="bar"><i id="pBar"></i></div><p id="pTxt"></p></div></div>
+  <ol class="parts" id="parts"></ol>
+  <section class="part" data-part="0">
+    <div class="goals"><p>After this module you can</p><ul>${m.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>
+    ${m.pic==='actuals'?PIC:`<div class="ideas">${m.ideas.map(([k,v])=>`<div><h3>${esc(k)}</h3><p>${esc(v)}</p></div>`).join('')}</div>`}
+  </section>
+  <section class="part" data-part="1"><div class="two">
+    <div class="why"><h2>Why this matters</h2>${m.why.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    <div class="media"${!vids.length&&!S.review?' hidden':''}><span class="tag">Watch</span>
+      ${vids.length||S.review?'':'<p class="none">No Oracle video covers this topic. Practice in your garage project is the best way to learn it.</p>'}
+      ${vids.length?vids.map(([t,n,u])=>`<a class="vid" href="${esc(u)}" target="_blank" rel="noopener">${play}<span><b>${esc(t)}</b><small>Oracle University · ${n} min · free Oracle account</small></span></a>`).join(''):S.review?'<p class="none">No Oracle video covers this topic. The Goodwin clip and the steps carry it.</p>':''}
+      ${m.clip&&S.review?`<div class="ph wide"><div><b>Goodwin clip: ${esc(m.clip)}</b>Silent screen clip from the garage project</div></div><span class="tag todo">Clip to record</span>`:''}
+    </div></div></section>
+  <section class="part" data-part="2"><h2>Step by step</h2>
+    <ol class="steps${S.review?'':' bare'}">${m.steps.map(([t,p,sh])=>`<li><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div>${S.review?`<div class="ph"><div><b>Screenshot</b>${esc(sh)}</div></div>`:''}</li>`).join('')}</ol>
+    <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+    ${S.review?`<div class="ph slide"><div><b>Roger's slide: ${esc(m.slide)}</b>Josh to insert from the course deck</div></div>`:''}
+  </section>
+  <section class="part" data-part="3"><h2>Practice</h2><div class="prac"><div class="intro"><p>${esc(m.prac.intro)}</p></div><div id="pracBox"></div></div></section>
+  <section class="part" data-part="4"><div class="qhead"><h2 style="margin:0">Check yourself</h2><button class="btn" id="retake">Retake quiz</button></div><p class="fb" id="score" style="margin:0 0 12px;font-weight:600"></p><div class="quiz" id="quiz"></div></section>
+  <div id="status"></div>
+  <div class="nav"><button class="btn" id="back">Back</button><button class="btn go" id="next">Next</button></div>
+  </div>`;
+  if(m.pic==='actuals')initPic();
+
+  const partDone=i=>i===3?pracDone(id):i===4?answered(id)===m.quiz.length&&correct(id)>=pass(m):s.seen.includes(i);
+  const drawParts=()=>{$('parts').innerHTML=PARTS.map((p,i)=>`<li><button data-part="${i}" class="${partDone(i)?'done':''}"${s.part===i?' aria-current="step"':''}><i>${partDone(i)?'✓':i+1}</i><span>${p}</span></button></li>`).join('')};
+  const nextId=order[order.indexOf(id)+1];
+  const drawNav=()=>{
+    const i=s.part,back=$('back'),next=$('next');
+    back.hidden=i===0;back.textContent='Back: '+(PARTS[i-1]||'');
+    if(i<4){next.disabled=false;next.textContent='Next: '+PARTS[i+1]}
+    else if(!nextId){next.disabled=!done(id);next.textContent=done(id)?'Course complete':'Finish to complete the course'}
+    else{next.disabled=!done(id);next.textContent=done(id)?`Next module: ${nextId} ${M(nextId).t}`:`${nextId} unlocks when you finish`}
+    let h='';
+    if(i===4&&done(id))h=`<div class="done-card"><h3>Module ${id} complete</h3><p>${correct(id)} of ${m.quiz.length} correct and all practice checked off.${nextId?` Module ${nextId} is now unlocked.`:' That\'s the whole course. Nice work.'}</p></div>`;
+    else if(i===4&&answered(id)===m.quiz.length){const need=[];if(correct(id)<pass(m))need.push(`Score at least ${pass(m)} of ${m.quiz.length}. Use Retake quiz.`);if(!pracDone(id))need.push('Check off every item in Practice.');h=`<div class="need"><b>Almost there.</b><ul>${need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`}
+    $('status').innerHTML=h;
+  };
+  const drawPrac=()=>{const p=m.prac;
+    $('pracBox').innerHTML=p.cols?`<div class="scroll"><table class="stack"><thead><tr><th>Done</th>${p.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${p.rows.map((r,i)=>`<tr><td data-l="Done"><input type="checkbox" data-i="${i}" ${s.prac[i]?'checked':''} aria-label="Done: ${esc(r[0])}"></td>${r.map((c,j)=>`<td data-l="${esc(p.cols[j])}" class="${j>0&&p.num&&p.num.includes(j)?'d':''}">${esc(c||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      :`<ul class="tasks">${p.items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${s.prac[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('')}</ul>`};
+  const drawQ=()=>{
+    $('quiz').innerHTML=m.quiz.map(([q,o,a,ex],i)=>{const pick=s.quiz[i];const dn=pick!==undefined;
+      return `<div class="q"><h3>${i+1}. ${esc(q)}</h3><div class="opts">${perm(cur+':'+i,o.length).map(j=>{const t=o[j];return `<button data-q="${i}" data-o="${j}" ${dn?'disabled':''} class="${dn&&j===a?'right':dn&&j===pick?'wrong':''}">${esc(t)}</button>`}).join('')}</div>${dn?`<p class="fb">${pick===a?'<b>Right.</b> ':'<b>Not quite.</b> '}${esc(ex)}</p>`:''}</div>`}).join('');
+    const n=answered(id);$('score').textContent=(n?`${correct(id)} of ${n} correct${n<m.quiz.length?`, ${m.quiz.length-n} to go`:''}. `:'')+`Pass mark: ${pass(m)} of ${m.quiz.length}.`;
+  };
+  const refresh=()=>{
+    const tot=pracCount(m)+m.quiz.length;const p=Math.round((Object.values(s.prac).filter(Boolean).length+answered(id))/tot*100);
+    $('pBar').style.width=(done(id)?100:Math.min(p,99))+'%';$('pTxt').textContent=done(id)?'Complete':Math.min(p,99)+'% complete';
+    drawPrac();drawQ();drawParts();drawNav();drawRail();
+  };
+  const show=(i,scroll)=>{
+    if(i!==s.part)s.seen=[...new Set([...s.seen,s.part])];
+    s.part=i;save();
+    document.querySelectorAll('.part').forEach(p=>p.hidden=+p.dataset.part!==i);
+    drawParts();drawNav();
+    if(scroll)$('parts').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)show(+b.dataset.part,false)});
+  $('back').onclick=()=>show(s.part-1,true);
+  $('next').onclick=()=>{if(s.part<4)show(s.part+1,true);else if(done(id)&&nextId){location.hash='#'+hashOf(nextId)}};
+  $('pracBox').addEventListener('change',e=>{const t=e.target;if(t.dataset.i===undefined)return;s.prac[t.dataset.i]=t.checked;save();refresh()});
+  $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;const was=done(id);s.quiz[b.dataset.q]=+b.dataset.o;if(!was&&done(id)){s.at=s.at||today();if(order.every(done))S.doneAt=S.doneAt||today()}save();refresh();if(!was&&done(id))say(nextId?`Module ${id} complete. ${nextId} unlocked.`:'Course complete')});
+  $('retake').onclick=()=>{s.quiz={};save();refresh()};
+  refresh();show(s.part||0,false);
+};
+
+const viewRef=id=>{
+  const r=C.refs[id];
+  $('view').innerHTML=`<div class="page ref"><div class="crumb">Reference</div><h1 style="font-size:clamp(32px,5vw,46px)">${esc(r.t)}</h1><p class="lead">${esc(r.lead)}</p>${r.blocks.map(b=>{
+    const h=b.h?`<h2>${esc(b.h)}</h2>`:'';
+    if(b.list)return h+`<ol class="big">${b.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+    if(b.terms)return h+`<dl>${b.terms.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    if(b.cols)return h+`<div class="scroll"><table class="stack"><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,j)=>`<td data-l="${esc(b.cols[j])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return h+(b.p||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+  }).join('')}</div>`;
+};
+
+/* search: every module's text and the reference pages */
+const IDX=[...order.map(id=>{const m=M(id);return {id,t:m.t,txt:[m.t,...m.goals,...(m.ideas||[]).flat(),...m.why,...m.steps.map(x=>x[0]+'. '+x[1]),...m.tips.map(x=>x[0]+'. '+x[1]),...m.quiz.map(x=>x[3])].join(' \u2022 ')}}),
+  ...C.refOrder.map(id=>{const r=C.refs[id];return {id,t:r.t,txt:[r.t,r.lead,...r.blocks.flatMap(b=>[b.h||'',...(b.list||[]),...(b.terms||[]).map(x=>x.join(': ')),...(b.rows||[]).map(x=>x.join(', ')),...(b.p||[])])].join(' \u2022 ')}})];
+const hl=(t,w)=>esc(t).replace(new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'),'<mark>$1</mark>');
+const search=()=>{const q=$('q').value.trim().toLowerCase();if(!q){drawRail();return}
+  const w=q.split(/\s+/).filter(Boolean);
+  const hits=IDX.map(x=>{const low=x.txt.toLowerCase();if(!w.every(k=>low.includes(k)))return null;const at=low.indexOf(w[0]);const a=Math.max(0,at-50);
+    return {x,score:(x.t.toLowerCase().includes(q)?50:0)+low.split(q).length*5+w.reduce((t,k)=>t+low.split(k).length,0),snip:(a?'…':'')+x.txt.slice(a,at+110)+'…'}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+  $('outline').innerHTML=hits.length?`<h3>${hits.length} result${hits.length>1?'s':''}</h3><ul class="hits">${hits.slice(0,30).map(h=>`<li><a href="#${hashOf(h.x.id)}"><b>${esc(h.x.id[0]==='R'?'Reference':h.x.id)} · ${esc(h.x.t)}</b><small>${hl(h.snip,w)}</small></a></li>`).join('')}</ul>`:'<p class="none" style="padding:0 8px">Nothing matches. Try a shorter word, like "baseline" or "lag".</p>'};
+$('q').addEventListener('input',search);
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';drawRail()}if(e.key==='Enter'){const a=document.querySelector('.hits a');if(a){a.click();location.hash=a.getAttribute('href')}}});
+
+/* my progress: report, certificate, move to another computer, admin */
+const report=()=>{const n=order.filter(done).length;const L=[`Goodwin Brothers OPC Training: progress report`,`Name: ${S.name||'(not entered)'}`,`Date: ${nice(today())}`,`Modules complete: ${n} of ${order.length}${S.doneAt?` (course finished ${nice(S.doneAt)})`:''}`,''];
+  C.levels.forEach(l=>{L.push(`${l.name}: ${l.mods.filter(done).length} of ${l.mods.length}`);l.mods.forEach(id=>{const m=M(id);L.push(`  ${done(id)?'[x]':'[ ]'} ${id} ${m.t}${answered(id)?` (quiz ${correct(id)}/${m.quiz.length})`:''}`)})});return L.join('\n')};
+const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);say(msg)}catch(e){const a=$('copyBox');a.hidden=false;a.value=t;a.focus();a.select();say('Copy the selected text with Ctrl+C')}};
+const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
+  $('view').innerHTML=`<div class="page mp"><div class="crumb">You</div><h1 style="font-size:clamp(32px,5vw,46px)">My progress</h1>
+  <p class="lead" style="margin-top:10px">${all?'You finished the whole course.':`${n} of ${order.length} modules done. About ${Math.round(order.filter(x=>!done(x)).reduce((t,id)=>t+M(id).min,0)/30)/2} hours to go.`} Your progress is saved in this browser.</p>
+  <h2>Your name</h2><label for="nm">Shown on your progress report and certificate</label><input type="text" id="nm" value="${esc(S.name||'')}" autocomplete="name" placeholder="First and last name">
+  ${all?`<div class="cert"><div class="crumb" style="margin:0">Goodwin Brothers</div><h2>Certificate of completion</h2><p>This certifies that</p><div class="who">${esc(S.name||'Enter your name above')}</div><p>completed all ${order.length} modules of OPC Training: Overview and Navigation, Baseline Development and Schedule Updating.</p><p style="margin-top:12px;color:var(--mute)">${esc(nice(S.doneAt||today()))}</p></div><p style="margin-top:10px;color:var(--mute);font-size:14px">Take a screenshot of the certificate, or copy your report below, and send it to your manager.</p>`:''}
+  <h2>By level</h2><div class="lv">${C.levels.map(l=>{const d=l.mods.filter(done).length;return `<div class="row"><b>${esc(l.name)}</b><div class="bar"><i style="width:${d/l.mods.length*100}%"></i></div><span>${d} of ${l.mods.length}</span></div>`}).join('')}</div>
+  <h2>Send your progress to your manager</h2><p>Copies a short report listing every module and quiz score. Paste it into an email or Teams message.</p>
+  <div class="acts"><button class="btn go" id="cpRep">Copy progress report</button></div>
+  <h2>Switching computers</h2><p>Copy your progress code here, then paste it on the My progress page in the other browser. The code holds only your course progress.</p>
+  <div class="acts"><button class="btn" id="cpCode">Copy my progress code</button></div>
+  <label for="inCode" style="margin-top:16px">Paste a progress code</label><textarea id="inCode" placeholder="Paste the code from your other computer"></textarea>
+  <div class="acts"><button class="btn" id="useCode">Restore progress from code</button></div>
+  <textarea id="copyBox" hidden aria-label="Text to copy" style="margin-top:12px"></textarea>
+  <h2>Course admin</h2><p>For the enablement team. Reviewer mode opens every module and shows where screenshots, clips and slides still need to go.</p>
+  <div class="acts"><button class="btn" id="revBtn">${S.review?'Turn off reviewer mode':'Turn on reviewer mode'}</button><button class="btn" id="rstBtn">Reset my progress</button></div>
+  </div>`;
+  $('nm').addEventListener('input',e=>{S.name=e.target.value.trim();save();const w=document.querySelector('.cert .who');if(w)w.textContent=S.name||'Enter your name above'});
+  $('cpRep').onclick=()=>copy(report(),'Progress report copied. Paste it into an email.');
+  $('cpCode').onclick=()=>copy('OPC1.'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,review:false})))),'Progress code copied');
+  $('useCode').onclick=()=>{try{const t=$('inCode').value.trim().replace(/^OPC1\./,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.mods)throw 0;S={...o,review:S.review};save();drawRail();viewProgress();say('Progress restored')}catch(e){say('That code didn\'t work. Copy it again and paste the whole thing.')}};
+  $('revBtn').onclick=()=>{S.review=!S.review;save();drawRail();viewProgress();say(S.review?'Reviewer mode on: every module is open':'Reviewer mode off: modules unlock in order')};
+  let arm=false;$('rstBtn').onclick=()=>{if(!arm){arm=true;$('rstBtn').textContent='Click again to erase all progress';return}S={mods:{},review:S.review,name:S.name};save();location.hash='#'+hashOf(order[0]);say('Your progress was reset')};
+};
+
+const route=()=>{
+  if(location.hash==='#progress'){cur='progress';viewProgress();drawRail();scrollTo(0,0);return}
+  let id=idOf(location.hash);
+  if(!id||!(M(id)||C.refs[id])){id=order.find(x=>!done(x))||order[order.length-1];history.replaceState(null,'','#'+hashOf(id))}
+  cur=id;
+  if(C.refs[id])viewRef(id);else viewModule(id);
+  drawRail();scrollTo(0,0);
+  const a=document.querySelector('.rail a.on');if(a&&innerWidth>860)a.scrollIntoView({block:'nearest'});
+};
+addEventListener('hashchange',route);
+
+/* the statusing picture used by module 3.3 */
+const PIC=`<div class="pic" aria-label="The three update conditions"><div class="tabs" role="tablist" id="tabs"></div><div class="gantt" id="gantt"></div><div class="fields"><div><h3 id="fTitle"></h3><p id="fBody"></p></div><div class="fl" id="fList"></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Actual</span><span><i style="background:var(--green)"></i>Remaining</span><span><i style="background:var(--red)"></i>Critical</span><span><i style="background:var(--spot)"></i>Last week</span><span><i class="ln" style="background:var(--blue)"></i>Data date</span><span>Sample garage dates</span></div></div>`;
+function initPic(){
+  const D=21,DD=7,pct=d=>(d/D*100)+'%';
+  const cases=[
+   {tab:'Finished',row:0,title:'Started and finished',body:'Enter both actual dates. The actual finish marks the activity complete, and the whole bar turns blue.',fields:[['Actual start','1 Sep, 8:00'],['Actual finish','4 Sep, 16:00'],['Remaining','0, set for you']]},
+   {tab:'In progress',row:1,title:'Started, not finished',body:'Enter the actual start, then how much is left. Remaining duration counts forward from the data date. For a committed date more than a week out, like a submittal review, use expected finish instead.',fields:[['Actual start','31 Aug, 8:00'],['Remaining duration','2 days'],['Expected finish','committed dates only']]},
+   {tab:'Didn\'t start',row:2,title:'Planned to start, hasn\'t',body:'Enter nothing in Step 1. OPC moves it to the data date when you schedule, and the dashed outline shows where it was planned. Note why it slipped. A new predecessor or constraint is a Step 2 change.',fields:[['Actual start','leave blank'],['Reason it slipped','note for Step 2'],['Successors','check what moved']],late:true}
+  ];
+  const rows=['Excavate foundation','Erosion control, clear and grub','Form and place foundation'];
+  let c=1;
+  $('tabs').innerHTML=cases.map((x,i)=>`<button role="tab" id="tab${i}" aria-selected="${i===c}" tabindex="${i===c?0:-1}">${esc(x.tab)}</button>`).join('');
+  const draw=()=>{const k=cases[c];
+    let h=`<div></div><div class="scale"><span style="left:0">31 Aug</span><span class="ddl" style="left:${pct(DD)}">7 Sep</span><span style="left:${pct(14)}">14 Sep</span><span style="left:100%">21 Sep</span></div>`;
+    rows.forEach((r,i)=>{const on=i===k.row;
+      const bars=i===0?`<div class="b act" style="left:${pct(1)};width:${pct(3)}"></div>`:i===1?`<div class="b act" style="left:0;width:${pct(DD)}"></div><div class="b crit" style="left:${pct(DD)};width:${pct(2)}"></div>`:`<div class="b plan" style="left:${pct(3)};width:${pct(6)}"></div><div class="b rem" style="left:${pct(9)};width:${pct(6)}"></div>`;
+      h+=`<div class="lab${on?' on':''}">${esc(r)}</div><div class="track" style="opacity:${on?1:.4}"><div class="spot" style="width:${pct(DD)}"></div>${bars}<div class="dd" style="left:${pct(DD)}"></div></div>`});
+    $('gantt').innerHTML=h;$('fTitle').textContent=k.title;$('fBody').textContent=k.body;
+    $('fList').innerHTML=k.fields.map(([a,b],j)=>`<div class="${k.late&&j===0?'no':''}"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+    document.querySelectorAll('#tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===c);b.tabIndex=i===c?0:-1});
+  };
+  $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c=+b.id.slice(3);draw()});
+  $('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){c=(c+(e.key==='ArrowRight'?1:2))%3;draw();$('tab'+c).focus()}});
+  draw();
+}
+
+route();
+}
+</script>
+</body>
+</html>
