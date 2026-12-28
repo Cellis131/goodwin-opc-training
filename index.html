@@ -75,7 +75,7 @@ button{font:inherit;color:inherit}
   <a class="btn" id="myBtn" href="#progress" style="display:inline-flex;align-items:center;text-decoration:none"><span class="long">My progress</span><span class="short">Progress</span></a>
   <button class="btn go" id="ckOpen"><span class="long">Update checklist</span><span class="short">Checklist</span></button>
 </header>
-<div class="note" id="revNote" hidden><span>Reviewer mode: every module is unlocked and notes show where a screen still needs checking or a picture, clip or slide is missing. Learners don't see this.</span><button id="reviewOff">Turn off reviewer mode</button></div>
+<div class="note" id="revNote" hidden><span>Every module is unlocked in this browser. Learners still open them in order.</span><button id="reviewOff">Lock modules again</button></div>
 
 <div class="shell">
 <nav class="rail" id="rail" aria-label="Course outline"><div class="find" role="search"><input id="q" type="search" placeholder="Search the course" aria-label="Search the course" autocomplete="off"></div><div id="outline"></div></nav>
@@ -111,11 +111,7 @@ button{font:inherit;color:inherit}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .why p{margin:0 0 12px;max-width:68ch}
 .media{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
-.ph{border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;padding:14px;color:var(--mute);font-size:14px;background:var(--panel);min-height:110px}
-.ph b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-.ph.wide{aspect-ratio:16/9}
 .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--blue-2);color:var(--blue);justify-self:start}
-.tag.todo{background:var(--spot);color:var(--spot-ink)}
 .vid{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
 .vid:hover{border-color:var(--blue)}
 .vid .play{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
@@ -127,8 +123,7 @@ button{font:inherit;color:inherit}
 .steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Barlow,sans-serif;font-size:17px}
 .steps h3{font-size:18px;margin-bottom:4px}
 .steps p{margin:0;font-size:15px}
-.steps .ph{min-height:96px;padding:10px}
-@media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .ph,.steps .shot,.steps .chk{grid-column:2}}
+@media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .shot{grid-column:2}}
 .steps>li.widepic{grid-template-columns:40px minmax(0,1fr)}
 .steps>li.widepic .shot{grid-column:1/-1}
 .steps>li.nopic{grid-template-columns:40px minmax(0,1fr)}
@@ -137,18 +132,16 @@ button{font:inherit;color:inherit}
 .steps p.see{margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--blue-2);font-size:14px}
 .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto;}
-.steps .chk{grid-column:2/-1;background:var(--spot);color:var(--spot-ink);border-radius:8px;padding:8px 12px;font-size:14px}
 .hint{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:70ch}
 .zoom .card{max-width:min(1500px,96vw);padding:14px}
 .zoom .pan{overflow:auto;max-height:78vh;clear:both}
 .zoom img{display:block;max-width:100%;height:auto;min-width:min(700px,100%);background:#fff;border-radius:6px}
-@media(max-width:600px){.steps>li{grid-template-columns:34px minmax(0,1fr);padding:12px}.steps .shot,.steps .ph,.steps .chk{grid-column:1/-1}}
+@media(max-width:600px){.steps>li{grid-template-columns:34px minmax(0,1fr);padding:12px}.steps .shot{grid-column:1/-1}}
 .std{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:28px}
 .std div{border-radius:12px;padding:14px 16px;background:var(--blue-2)}
 .std div.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
 .std h3{font-size:17px;margin-bottom:4px}
 .std p{margin:0;font-size:15px}
-.slide{margin-top:12px}
 .prac{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .prac .intro{padding:14px 16px;background:var(--panel);font-size:15px}
 .prac .intro p{margin:0}
@@ -298,7 +291,7 @@ if(!C||!C.mods){$('view').innerHTML='<p style="padding:40px">The course content 
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 const figHtml=id=>{const f=(C.figs||{})[id];return f?`<div class="figbox"><h2>${esc(f.h)}</h2>${f.b}</div>`:''};
 const garHtml=id=>{const g=(C.garageIn||{})[id];return g?`<details class="gar" open><summary>Garage project sheet</summary>${g.map(k=>C.garage[k]).join('').replace(/(id="|url\(#)ah/g,'$1gah')}<p style="margin-top:14px"><a href="#r-5">Open the full sheet</a></p></details>`:''};
-const norm=x=>Array.isArray(x)?{t:x[0],do:[x[1]],sh:x[2]}:{...x,img:x.pic};
+const norm=x=>Array.isArray(x)?{t:x[0],do:[x[1]]}:{...x,img:x.pic};
 const KEY='opc-course-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
@@ -351,7 +344,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zm.classList.contai
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))closeCk()});
 $('menuBtn').onclick=()=>{const o=$('rail').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
 $('rail').addEventListener('click',e=>{if(e.target.closest('a')&&$('q').value){$('q').value='';drawRail()}if(e.target.closest('a')&&innerWidth<=860){$('rail').classList.remove('open');$('menuBtn').setAttribute('aria-expanded',false)}});
-$('reviewOff').onclick=()=>{S.review=false;save();route();say('Reviewer mode off: modules unlock in order')};
+$('reviewOff').onclick=()=>{S.review=false;save();route();say('Modules unlock in order again')};
 
 const PARTS=['Overview','Why and watch','Step by step','Practice','Quiz'];
 const play='<span class="play"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="#fff"/></svg></span>';
@@ -374,16 +367,14 @@ const viewModule=id=>{
   </section>
   <section class="part" data-part="1"><div class="two">
     <div class="why"><h2>Why this matters</h2>${m.why.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-    <div class="media"${!vids.length&&!S.review?' hidden':''}><span class="tag">Watch</span>
-      ${vids.length||S.review?'':'<p class="none">No Oracle video covers this topic. Practice in your garage project is the best way to learn it.</p>'}
-      ${vids.length?vids.map(([t,n,u])=>`<a class="vid" href="${esc(u)}" target="_blank" rel="noopener">${play}<span><b>${esc(t)}</b><small>Oracle University · ${n} min · free Oracle account</small></span></a>`).join(''):S.review?'<p class="none">No Oracle video covers this topic. The Goodwin clip and the steps carry it.</p>':''}
-      ${m.clip&&S.review?`<div class="ph wide"><div><b>Goodwin clip: ${esc(m.clip)}</b>Silent screen clip from the garage project</div></div><span class="tag todo">Clip to record</span>`:''}
+    <div class="media"><span class="tag">${vids.length?'Watch':'Practice'}</span>
+      ${vids.length?'':'<p class="none">No Oracle video covers this topic. Practice in your garage project is the best way to learn it.</p>'}
+      ${vids.length?vids.map(([t,n,u])=>`<a class="vid" href="${esc(u)}" target="_blank" rel="noopener">${play}<span><b>${esc(t)}</b><small>Oracle University · ${n} min · free Oracle account</small></span></a>`).join(''):''}
     </div></div></section>
   <section class="part" data-part="2"><h2>Step by step</h2>
     ${m.steps.some(x=>x.img)?'<p class="hint">Bold words are what you\'ll see on the screen. In the pictures, the pink letters match the lettered clicks. Select a picture to enlarge it. Names are covered, and your dates will differ.</p>':''}
-    <ol class="steps">${m.steps.map(x=>{x=norm(x);const ph=S.review&&!x.img;return `<li class="${x.img||ph?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:ph?`<div class="ph"><div><b>Screenshot</b>${esc(x.sh||'No picture yet')}</div></div>`:''}${S.review&&x.chk?`<div class="chk"><b>Check on screen:</b> ${esc(x.chk)}</div>`:''}</li>`}).join('')}</ol>
+    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
     <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
-    ${S.review&&!(C.figs||{})[id]?`<div class="ph slide"><div><b>Roger's slide: ${esc(m.slide)}</b>Josh to insert from the course deck</div></div>`:''}
   </section>
   <section class="part" data-part="3"><h2>Practice</h2><div class="prac"><div class="intro"><p>${esc(m.prac.intro)}</p></div><div id="pracBox"></div></div>${garHtml(id)}</section>
   <section class="part" data-part="4"><div class="qhead"><h2 style="margin:0">Check yourself</h2><button class="btn" id="retake">Retake quiz</button></div><p class="fb" id="score" style="margin:0 0 12px;font-weight:600"></p><div class="quiz" id="quiz"></div></section>
@@ -481,8 +472,8 @@ const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
   <label for="inCode" style="margin-top:16px">Paste a progress code</label><textarea id="inCode" placeholder="Paste the code from your other computer"></textarea>
   <div class="acts"><button class="btn" id="useCode">Restore progress from code</button></div>
   <textarea id="copyBox" hidden aria-label="Text to copy" style="margin-top:12px"></textarea>
-  <h2>Course admin</h2><p>For the enablement team. Reviewer mode opens every module and shows where screenshots, clips and slides still need to go.</p>
-  <div class="acts"><button class="btn" id="revBtn">${S.review?'Turn off reviewer mode':'Turn on reviewer mode'}</button><button class="btn" id="rstBtn">Reset my progress</button></div>
+  <h2>Course admin</h2><p>For the enablement team. This opens every module in your browser so you can look around. Learners still open them in order.</p>
+  <div class="acts"><button class="btn" id="revBtn">${S.review?'Lock modules again':'Unlock every module'}</button><button class="btn" id="rstBtn">Reset my progress</button></div>
   </div>`;
   $('nm').addEventListener('input',e=>{S.name=e.target.value.trim();save();const w=document.querySelector('.cert .who');if(w)w.textContent=S.name||'Enter your name above'});
   $('mlRep').onclick=e=>{e.currentTarget.href=mailLink()};
@@ -491,7 +482,7 @@ const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
   $('cpRep').onclick=()=>copy(report(),'Progress report copied. Paste it into an email.');
   $('cpCode').onclick=()=>copy('OPC1.'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,review:false})))),'Progress code copied');
   $('useCode').onclick=()=>{try{const t=$('inCode').value.trim().replace(/^OPC1\./,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.mods)throw 0;S={...o,review:S.review};save();drawRail();viewProgress();say('Progress restored')}catch(e){say('That code didn\'t work. Copy it again and paste the whole thing.')}};
-  $('revBtn').onclick=()=>{S.review=!S.review;save();drawRail();viewProgress();say(S.review?'Reviewer mode on: every module is open':'Reviewer mode off: modules unlock in order')};
+  $('revBtn').onclick=()=>{S.review=!S.review;save();drawRail();viewProgress();say(S.review?'Every module is open':'Modules unlock in order again')};
   let arm=false;$('rstBtn').onclick=()=>{if(!arm){arm=true;$('rstBtn').textContent='Click again to erase all progress';return}S={mods:{},review:S.review,name:S.name};save();location.hash='#'+hashOf(order[0]);say('Your progress was reset')};
 };
 
