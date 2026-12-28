@@ -38,7 +38,7 @@ const acts=tbl(['ID','Activity','Duration','Calendar','Comes after'],[
  ['EX300','Install Roof','3d','5x8 with holidays','EX200'],
  ['EX400','Install Windows and Doors','6d','5x8 with holidays','EX200'],
  ['M20','Weather Tight','Finish milestone','7x8','EX300 and EX400, both finish-to-finish. It\'s the last open end'],
- ['Auto','PM and admin','WBS summary','5x8 with holidays','M10 start-to-start, then finish-to-finish to M20']]);
+ ['Auto','PM and admin','Level of effort','5x8 with holidays','M10 start-to-start, then finish-to-finish to M20']]);
 const crews=tbl(['Activity','Labor (one person each unless noted)','Equipment'],[
  ['Mobilization','Laborer foreman, laborer','None'],
  ['Install Erosion Control, Clear and Grub','Laborer foreman, 2 laborers','None'],

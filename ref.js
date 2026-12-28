@@ -35,7 +35,7 @@ window.COURSE.refs={
   ['Scenarios','UMW##.#','UMW03.1'],
   ['Change management WBS','CM element; each change from the CMAR template','CM, then CM01'],
   ['Permission sets','GBC PS-PJ level release','GBC PS-PJ L2 R26.02']]},
- {h:'Standard views',terms:[['BL01w','Baseline development'],['BL03w','Baseline development with resourcing'],['UP01w','Schedule input'],['UP02w','Resource input'],['RP01w','Owner printout'],['RP02w','Subcontractor printout, float hidden'],['CM01w','Comparison to original baseline'],['CM02w','Comparison to current baseline']]}
+ {h:'Standard views',terms:[['BL01w','Baseline development'],['BL02w','Early and late dates'],['BL03w','Baseline development with resourcing'],['UP01w','Schedule input'],['UP02w','Resource input'],['RP01w','Owner printout'],['RP02w','Subcontractor printout, float hidden'],['CM01w','Comparison to original baseline'],['CM02w','Comparison to current baseline']]}
 ]},
 'R4':{t:'Glossary',lead:'Terms used in this course.',blocks:[
  {terms:[

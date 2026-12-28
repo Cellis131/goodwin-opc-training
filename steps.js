@@ -55,7 +55,7 @@ st('1.5',[
 st('2.1',[
 ['Open the Training projects list',['Click the object selector → **Project**.','Click **View Projects List** at the bottom.','If the blue bar doesn\'t say **Training**, click **Training** in the list on the left.'],'A page titled **Projects** showing the Training projects.'],
 ['Start a new project',['Click **Add** above the list.','Click **Project…**'],'A form with numbered steps across the top, starting with **Project Details**.'],
-['Fill in the project details',['Type a name and a unique ID. Practice: Template (Your Name), with the ID TEMP- and your initials. Real job: the job number, no decimal.','Under **Do you want to copy from an existing project or template?** choose **Yes**.','Change **When will this project start?** from today\'s date to the real start, which also becomes the data date. Practice: **06-Jul-26**.','Check that the workspace says **TRNG - Training**.','Scroll down. Change the initial status from **Active** to **Planned**.'],'Choosing Yes adds a **What\'s Included** step and a box for the template.'],
+['Fill in the project details',['Type a name and a unique ID. Practice: Template (Your Name), with the ID TEMP_ and your initials. Real job: the job number, no decimal.','Under **Do you want to copy from an existing project or template?** choose **Yes**.','Change **When will this project start?** from today\'s date to the real start, which also becomes the data date. Practice: **06-Jul-26**.','Check that the workspace says **TRNG - Training**.','Scroll down. Change the initial status from **Active** to **Planned**.'],'Choosing Yes adds a **What\'s Included** step and a box for the template.'],
 ['Choose Template 0',['Click the **•••** in **Which project or template did you want to copy from?**','Next to **Filter By**, choose **Templates**.','Click **Template 0**, then **Select**.'],'Template 0 in the box, and **Next** turns on.'],
 ['Finish the form',['Click **Next** once per page. On **What\'s Included**, everything is already ticked, so leave it.','On **User and Group Access**, OPC adds the template\'s manager for you. Take them off. Admins can see every project anyway. Add teammates here if you need them.','Go on through **Permission Sets** and **Companies** to **Summary**. Check it, then click **Add Project**.'],'Your project in the Training list. Click **Next** slowly: from the second page on, a **Finish** button sits right beside it and makes the project early.'],
 ['Change yourself to Level 2',['Open the new project, then main menu → **Project Team** → **Security**.','On your row, double-click **Administrator** under **Project Permission Sets**, type L2 and pick the **GBC PS-PJ L2** set.','Save it. It locks once it\'s saved, so check it first.'],'**GBC PS-PJ L2** on your row. OPC makes you the administrator of any project you create, and an administrator can delete the whole project by accident.'],
@@ -85,7 +85,7 @@ st('2.4',[
 ['Open BL01w',[ACT,VIEW('BL01w Baseline Dev')],'Columns for Type, Calendar, Plan Dur, Predecessor Details and Successor Details.'],
 ['Add an activity',['Click the WBS row it belongs to, or the activity it should follow.','Press Insert. Or right-click and choose **Add Activity Below** (on a WBS row) or **Add Below** (on an activity).'],'A new row with the next ID already filled in.'],
 ['Fill in the required fields',['In the details panel below the grid, click **General**.','Type the **Name**, starting with a verb.','Pick the **Type** and the **Calendar**.','Type the duration in the grid\'s **Plan Dur** column.'],'Red stars mark the fields you can\'t skip.'],
-['Pick the right type',['Click the **Type** list on the **General** tab.','Start or Finish Milestone for an event, Activity Dependent for normal work, WBS Summary for work like PM and admin that spans an element.'],'Milestones turn into diamonds in the grid.'],
+['Pick the right type',['Click the **Type** list on the **General** tab.','Start or Finish Milestone for an event, Activity Dependent for normal work, Level of Effort for work like PM and admin that runs alongside the job. WBS Summary only rolls up the dates of the activities in its element.'],'Milestones turn into diamonds in the grid.'],
 ['Get to know the details tabs',['Click any activity, then click through the tabs below the grid: **General**, **Status**, **Relationships**, **Trace Logic**, **Codes**, **Tasks**, **Files** and **Risks**.','No **Resource Assignments** tab? That\'s normal in BL01w. It shows up in BL03w.','Only seeing General and Files? You\'ve clicked a WBS row, not an activity.'],'Eight tabs for an activity in BL01w.'],
 ['Import from Excel when it helps',['Click **Actions** above the grid, then **Download Import Template**.','Fill in the rows in Excel and save the file.','Click **Actions** → **Import…** and choose the file. If it\'s gray, send the file to the enablement team.'],'The new activities in the grid.']
 ]);
@@ -116,7 +116,7 @@ st('2.7',[
 ['See everything available',['Go to the Activities page and switch to view **BL03w**.','Click any activity, then the **Resource Assignments** tab → **Assign…**','Beside **Filter By**, choose **Workspace** and search a word like foreman. Click **Cancel** when you\'re done looking.'],'Every matching Goodwin resource, St. Louis and Kansas City.'],
 ['Choose equipment by class or model',['In the same window, click the **+** beside a class to see the machines in it.','Assign the class while planning. Swap in the exact machine once it\'s committed.'],'Classes have a **+**. Single machines don\'t.'],
 ['Check the default duration type',['Main menu → **Summary & Settings** → **Settings** → **Activity Defaults**.','**Duration Type** should read **Fixed Duration & Units/Time**.'],'New activities now start with this type.'],
-['Fix imported duration types',['On the Activities page in **BL03w**, look down the **Duration Type** column.','Click any that differ and change them on the **General** tab.'],'The same type on every activity you\'re loading.']
+['Fix imported duration types',['On the Activities page in **BL03w**, look down the **Duration Type** column.','Click any that differ and change them to **Fixed Duration & Units/Time** on the **General** tab.'],'The same type on every activity you\'re loading.']
 ]);
 
 st('2.8',[
@@ -195,8 +195,8 @@ st('3.3',[
 ]);
 
 st('3.4',[
-['Set the data date',['On the Activities page, press F9.','Set **Data Date** to the update day. It counts from midnight at the start of that day.'],'The new date in the box.'],
-['Schedule with the log',['Tick **Display scheduling log upon completion**.','Click **Schedule Now** and read the warnings.'],'The log opens by itself.'],
+['Check the data date',['On the Activities page, press F9.','**Data Date** should already show the update day you set in 3.3. It counts from midnight at the start of that day.'],'07-Sep-26 in the box for the garage.'],
+['Schedule again, this time with the log',['Tick **Display scheduling log upon completion**.','Click **Schedule Now** and read the warnings.'],'The log opens by itself.'],
 ['Run the health check',['Click the heart icon at the top right.','Read **Out of Sequence** and **Invalid Progress Date**.'],'Zero on both. If not, click the line\'s arrow to see which activities.'],
 ['Fix out-of-sequence work',['Check the actual dates in **UP01w** first.','If they\'re right, open **Relationships** on the later activity and change FS to FF.'],'Out of Sequence goes back to 0 after you reschedule.'],
 ['Filter to the critical path',['Click the funnel → **Manage Filters…** → tick **Critical** → **Save**.'],'What\'s driving the finish now.'],
@@ -232,8 +232,8 @@ st('3.7',[
 ]);
 
 st('3.8',[
-['Create the CM element',['On the Activities page, check that **Open:** says **Current Schedule**.','Right-click the **Milestones** row → **Add Sibling WBS**.','Name it Change Management, code CM.'],'CM right below Milestones.'],
-['Open the template picker',['Right-click the new **CM** row.','Click **Add WBS from Project**.'],'A window titled **Add WBS from Projects**.'],
+['Create the CM element',['On the Activities page, check that **Open:** says **Current Schedule**.','Right-click the **Milestones** row → **Add Sibling WBS**.','Name it Change Management, code CM. The picture shows a different element\'s name and code.'],'CM right below Milestones.'],
+['Open the template picker',['Right-click the new **CM** row. The menu looks the same on any WBS row.','Click **Add WBS from Project**.'],'A window titled **Add WBS from Projects**.'],
 ['Choose the CMAR template',['Leave **Filter By** on **Templates**.','Click the **+** beside **TMPCM - CM Templates rg**, then the **+** under it.','Click the CMAR element.'],'**Next** and **Add WBS** turn on.'],
 ['Keep the template\'s IDs',['Scroll down inside the window to **Activity ID Handling**.','Choose **Retain Source Activity IDs**. It starts on Generate New.','Click **Add WBS**.'],'The change\'s phases under CM.'],
 ['Fill in durations and the point of impact',['Give each phase a realistic **Plan Dur**.','Add a milestone for the point where the change hits the work.'],'A diamond for the point of impact.'],

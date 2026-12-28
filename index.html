@@ -14,7 +14,7 @@
    COLOUR white ground, OPC actual-blue lead, spotlight yellow accent, critical red for warnings
    TYPE Barlow 700 display + Inter text
    LAYOUT course rail left, module in five short parts right; phone: menu button, then title, parts */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141b);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#566170,#9aa6b5);--line:light-dark(#dde3ea,#263040);--panel:light-dark(#f4f7fb,#161c25);--blue:light-dark(#1d5fd1,#5b93f0);--blue-2:light-dark(#e6eefc,#16233a);--red:light-dark(#c8202f,#ff6b74);--green:light-dark(#22894f,#4cc382);--spot:light-dark(#ffe27a,#4a3f12);--spot-ink:light-dark(#5a4500,#ffe27a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141b);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#566170,#9aa6b5);--line:light-dark(#dde3ea,#263040);--panel:light-dark(#f4f7fb,#161c25);--blue:light-dark(#1d5fd1,#5b93f0);--blue-2:light-dark(#e6eefc,#16233a);--red:light-dark(#c8202f,#ff6b74);--green:light-dark(#22894f,#4cc382);--spot:light-dark(#ffe27a,#4a3f12);--spot-ink:light-dark(#5a4500,#ffe27a);--on:light-dark(#fff,#0e141d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .top .sub{color:var(--mute);font-size:14px;white-space:nowrap}
 .menu-btn{display:none}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
-.btn.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.btn.go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .note{background:var(--spot);color:var(--spot-ink);font-size:14px;padding:8px max(16px,3vw);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .note span{flex:1 1 320px}
@@ -49,12 +49,12 @@ button{font:inherit;color:inherit}
 .rail ul{list-style:none;margin:0;padding:0}
 .rail li a{display:grid;grid-template-columns:2.6em minmax(0,1fr) 18px;gap:6px;align-items:start;border-radius:8px;padding:8px;font-size:14px;line-height:1.35;color:var(--ink);text-decoration:none}
 .rail li a:hover{background:var(--blue-2)}
-.rail li a.on{background:var(--blue);color:#fff;font-weight:600}
+.rail li a.on{background:var(--blue);color:var(--on);font-weight:600}
 .rail li a.lock{color:var(--mute)}
 .rail .num{font-variant-numeric:tabular-nums}
 .rail svg{margin-top:1px}
 .rail .ok{color:var(--green)}
-.rail a.on .ok{color:#fff}
+.rail a.on .ok{color:var(--on)}
 .rail .meter{height:6px;border-radius:3px;background:var(--line);margin:2px 8px 6px;overflow:hidden}
 .rail .meter i{display:block;height:100%;background:var(--green);transition:width .3s}
 .find{position:relative;margin:0 0 16px}
@@ -92,14 +92,17 @@ button{font:inherit;color:inherit}
 .prog .bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 .prog p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .parts{display:flex;gap:6px;margin:24px 0 26px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.parts li{flex:none}
 .parts button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 14px 0 6px;cursor:pointer;font-size:14px;white-space:nowrap;color:var(--mute)}
 .parts button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-style:normal;font-weight:700;color:var(--ink);font-size:14px}
 .parts button[aria-current=step]{border-color:var(--blue);color:var(--ink);font-weight:600}
-.parts button[aria-current=step] i{background:var(--blue);color:#fff}
-.parts button.done i{background:var(--green);color:#fff}
+.parts button[aria-current=step] i{background:var(--blue);color:var(--on)}
+.parts button.done i{background:var(--green);color:var(--on)}
 .part h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.nav .btn{white-space:normal;max-width:100%;padding:8px 14px;text-align:left}
 .nav{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:640px){.head{grid-template-columns:1fr}.parts button span{display:none}.parts button{padding:0 6px}.parts button[aria-current=step] span{display:inline}.parts button[aria-current=step]{padding-right:14px}}
+@media(max-width:1100px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.parts button span{display:none}.parts button{padding:0 6px}.parts button[aria-current=step] span{display:inline}.parts button[aria-current=step]{padding-right:14px}}
 .goals{padding:16px 20px;border:1px solid var(--line);border-radius:12px}
 .goals p{margin:0 0 4px;font-weight:600}
 .goals ul{margin:0;padding-left:20px;font-size:15px;columns:2 260px;column-gap:32px}
@@ -120,7 +123,7 @@ button{font:inherit;color:inherit}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.15fr);gap:10px 18px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px}
-.steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Barlow,sans-serif;font-size:17px}
+.steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:700;font-family:Barlow,sans-serif;font-size:17px}
 .steps h3{font-size:18px;margin-bottom:4px}
 .steps p{margin:0;font-size:15px}
 @media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .shot{grid-column:2}}
@@ -221,7 +224,7 @@ td input,.tasks input{width:22px;height:22px;accent-color:var(--green);cursor:po
 .fields p{margin:0;font-size:15px}
 .fl{display:grid;gap:8px;align-content:start}
 .fl div{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:15px}
-.fl div b{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.fl div b{font-variant-numeric:tabular-nums;text-align:right}
 .fl div.no{color:var(--mute);border-style:dashed}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);padding:0 18px 16px}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
@@ -276,12 +279,12 @@ svg .flt{fill:none;stroke:var(--green);stroke-dasharray:4 3}
 <div class="dlg zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zCap"><div class="card"><button class="btn x" id="zClose">Close</button><div id="zCap" style="margin:6px 0 12px;font-size:15px"></div><div class="pan"><img id="zImg" alt=""></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="c1.js?v=20261228f"></script>
-<script src="c2.js?v=20261228f"></script>
-<script src="c3.js?v=20261228f"></script>
-<script src="steps.js?v=20261228f"></script>
-<script src="ref.js?v=20261228f"></script>
-<script src="figs.js?v=20261228f"></script>
+<script src="c1.js?v=20261228h"></script>
+<script src="c2.js?v=20261228h"></script>
+<script src="c3.js?v=20261228h"></script>
+<script src="steps.js?v=20261228h"></script>
+<script src="ref.js?v=20261228h"></script>
+<script src="figs.js?v=20261228h"></script>
 <script>
 {
 const C=window.COURSE;
@@ -309,11 +312,17 @@ const pass=m=>Math.ceil(m.quiz.length*0.8);
 const pracDone=id=>{const m=M(id),s=ms(id);for(let i=0;i<pracCount(m);i++)if(!s.prac[i])return false;return true};
 const answered=id=>Object.keys(ms(id).quiz).length;
 const correct=id=>Object.entries(ms(id).quiz).filter(([i,p])=>M(id).quiz[i][2]===p).length;
-const done=id=>pracDone(id)&&answered(id)===M(id).quiz.length&&correct(id)>=pass(M(id));
+const passing=id=>pracDone(id)&&answered(id)===M(id).quiz.length&&correct(id)>=pass(M(id));
+/* once a module is finished it stays finished (s.ok), even if the quiz is retaken or a box is unticked */
+const done=id=>!!ms(id).ok||passing(id);
+const best=id=>Math.max(ms(id).best||0,answered(id)===M(id).quiz.length?correct(id):0);
 const unlocked=id=>{if(id[0]==='R'||S.review)return true;const i=order.indexOf(id);return i<=0||done(order[i-1])};
 const hrs=Math.round(order.reduce((t,id)=>t+M(id).min,0)/30)/2;
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const nice=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})};
+/* record finished modules, best scores and finish dates; true if the module just became complete */
+const settle=id=>{const was=id&&!!ms(id).ok;order.forEach(x=>{const s=ms(x);const b=best(x);if(b)s.best=b;if(!s.ok&&passing(x)){s.ok=true;s.at=s.at||today()}});if(order.every(done))S.doneAt=S.doneAt||today();return !!id&&!was&&!!ms(id).ok};
+settle();save();
 const levelOf=id=>C.levels.find(l=>l.mods.includes(id));
 
 const ICON={done:'<svg class="ok" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',lock:'<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'};
@@ -342,6 +351,7 @@ $('zClose').onclick=zShut;zm.addEventListener('click',e=>{if(e.target===zm)zShut
 document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;zFrom=b;$('zImg').src=b.dataset.src;$('zImg').alt=b.querySelector('img').alt;const q=norm(M(cur).steps[b.dataset.n]);$('zImg').style.width=q.size[0]+'px';$('zCap').innerHTML=`<b>${esc(q.t)}</b><ol class="do" type="a">${q.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`;zm.classList.add('open');$('zClose').focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zm.classList.contains('open'))zShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))closeCk()});
+document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=zm.classList.contains('open')?zm:dlg.classList.contains('open')?dlg:null;if(!d)return;const f=[...d.querySelectorAll('button,a[href]')],a=f[0],z=f[f.length-1],c=document.activeElement;if(!d.contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&c===z){e.preventDefault();a.focus()}});
 $('menuBtn').onclick=()=>{const o=$('rail').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
 $('rail').addEventListener('click',e=>{if(e.target.closest('a')&&$('q').value){$('q').value='';drawRail()}if(e.target.closest('a')&&innerWidth<=860){$('rail').classList.remove('open');$('menuBtn').setAttribute('aria-expanded',false)}});
 $('reviewOff').onclick=()=>{S.review=false;save();route();say('Modules unlock in order again')};
@@ -373,7 +383,7 @@ const viewModule=id=>{
     </div></div></section>
   <section class="part" data-part="2"><h2>Step by step</h2>
     ${m.steps.some(x=>x.img)?'<p class="hint">Bold words are what you\'ll see on the screen. In the pictures, the pink letters match the lettered clicks. Select a picture to enlarge it. Names are covered, and your dates will differ.</p>':''}
-    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228f" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228f" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
+    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228h" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228h" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
     <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
   </section>
   <section class="part" data-part="3"><h2>Practice</h2><div class="prac"><div class="intro"><p>${esc(m.prac.intro)}</p></div><div id="pracBox"></div></div>${garHtml(id)}</section>
@@ -390,10 +400,10 @@ const viewModule=id=>{
     const i=s.part,back=$('back'),next=$('next');
     back.hidden=i===0;back.textContent='Back: '+(PARTS[i-1]||'');
     if(i<4){next.disabled=false;next.textContent='Next: '+PARTS[i+1]}
-    else if(!nextId){next.disabled=!done(id);next.textContent=done(id)?'Course complete':'Finish to complete the course'}
+    else if(!nextId){next.disabled=!done(id);next.textContent=!done(id)?'Finish to complete the course':order.every(done)?'See your certificate':'See my progress'}
     else{next.disabled=!done(id);next.textContent=done(id)?`Next module: ${nextId} ${M(nextId).t}`:`${nextId} unlocks when you finish`}
     let h='';
-    if(i===4&&done(id))h=`<div class="done-card"><h3>Module ${id} complete</h3><p>${correct(id)} of ${m.quiz.length} correct and all practice checked off.${nextId?` Module ${nextId} is now unlocked.`:' That\'s the whole course. Nice work.'}</p></div>`;
+    if(i===4&&done(id))h=`<div class="done-card"><h3>Module ${id} complete</h3><p>Best score ${best(id)} of ${m.quiz.length}, and all practice checked off.${nextId?` Module ${nextId} is now unlocked.`:order.every(done)?' That\'s the whole course. Nice work.':''}</p></div>`;
     else if(i===4&&answered(id)===m.quiz.length){const need=[];if(correct(id)<pass(m))need.push(`Score at least ${pass(m)} of ${m.quiz.length}. Use Retake quiz.`);if(!pracDone(id))need.push('Check off every item in Practice.');h=`<div class="need"><b>Almost there.</b><ul>${need.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`}
     $('status').innerHTML=h;
   };
@@ -419,9 +429,10 @@ const viewModule=id=>{
   };
   $('parts').addEventListener('click',e=>{const b=e.target.closest('button[data-part]');if(b)show(+b.dataset.part,false)});
   $('back').onclick=()=>show(s.part-1,true);
-  $('next').onclick=()=>{if(s.part<4)show(s.part+1,true);else if(done(id)&&nextId){location.hash='#'+hashOf(nextId)}};
-  $('pracBox').addEventListener('change',e=>{const t=e.target;if(t.dataset.i===undefined)return;s.prac[t.dataset.i]=t.checked;save();refresh()});
-  $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;const was=done(id);s.quiz[b.dataset.q]=+b.dataset.o;if(!was&&done(id)){s.at=s.at||today();if(order.every(done))S.doneAt=S.doneAt||today()}save();refresh();if(!was&&done(id))say(nextId?`Module ${id} complete. ${nextId} unlocked.`:'Course complete')});
+  $('next').onclick=()=>{if(s.part<4)show(s.part+1,true);else if(done(id))location.hash=nextId?'#'+hashOf(nextId):'#progress'};
+  const cheer=()=>say(nextId?`Module ${id} complete. ${nextId} unlocked.`:order.every(done)?'Course complete':`Module ${id} complete.`);
+  $('pracBox').addEventListener('change',e=>{const t=e.target;if(t.dataset.i===undefined)return;s.prac[t.dataset.i]=t.checked;const f=settle(id);save();refresh();const n=$('pracBox').querySelector(`[data-i="${t.dataset.i}"]`);if(n)n.focus({preventScroll:true});if(f)cheer()});
+  $('quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;s.quiz[b.dataset.q]=+b.dataset.o;const f=settle(id);save();refresh();if(f)cheer()});
   $('retake').onclick=()=>{s.quiz={};save();refresh()};
   refresh();show(s.part||0,false);
 };
@@ -452,7 +463,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('q').value='';drawR
 
 /* my progress: report, certificate, move to another computer, admin */
 const report=()=>{const n=order.filter(done).length;const L=[`Goodwin Brothers OPC Training: progress report`,`Name: ${S.name||'(not entered)'}`,`Date: ${nice(today())}`,`Modules complete: ${n} of ${order.length}${S.doneAt?` (course finished ${nice(S.doneAt)})`:''}`,''];
-  C.levels.forEach(l=>{L.push(`${l.name}: ${l.mods.filter(done).length} of ${l.mods.length}`);l.mods.forEach(id=>{const m=M(id);L.push(`  ${done(id)?'[x]':'[ ]'} ${id} ${m.t}${answered(id)?` (quiz ${correct(id)}/${m.quiz.length})`:''}`)})});return L.join('\n')};
+  C.levels.forEach(l=>{L.push(`${l.name}: ${l.mods.filter(done).length} of ${l.mods.length}`);l.mods.forEach(id=>{const m=M(id);L.push(`  ${done(id)?'[x]':'[ ]'} ${id} ${m.t}${best(id)?` (quiz ${best(id)}/${m.quiz.length})`:''}`)})});return L.join('\n')};
 /* Completion form. Paste the form's link in url to show the Submit my completion button.
    For a Google Form, also paste each question's entry id (from "Get pre-filled link") so the answers fill in by themselves. */
 const FORM={url:'',name:'',date:'',report:''};
@@ -481,7 +492,7 @@ const viewProgress=()=>{const n=order.filter(done).length,all=n===order.length;
   if($('subForm'))$('subForm').onclick=e=>{e.currentTarget.href=formLink();if(!FORM.name)copy(report(),'Report copied. Paste it into the form.')};
   $('cpRep').onclick=()=>copy(report(),'Progress report copied. Paste it into an email.');
   $('cpCode').onclick=()=>copy('OPC1.'+btoa(unescape(encodeURIComponent(JSON.stringify({...S,review:false})))),'Progress code copied');
-  $('useCode').onclick=()=>{try{const t=$('inCode').value.trim().replace(/^OPC1\./,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.mods)throw 0;S={...o,review:S.review};save();drawRail();viewProgress();say('Progress restored')}catch(e){say('That code didn\'t work. Copy it again and paste the whole thing.')}};
+  $('useCode').onclick=()=>{try{const t=$('inCode').value.trim().replace(/^OPC1\./,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o.mods)throw 0;S={...o,review:S.review};settle();save();drawRail();viewProgress();say('Progress restored')}catch(e){say('That code didn\'t work. Copy it again and paste the whole thing.')}};
   $('revBtn').onclick=()=>{S.review=!S.review;save();drawRail();viewProgress();say(S.review?'Every module is open':'Modules unlock in order again')};
   let arm=false;$('rstBtn').onclick=()=>{if(!arm){arm=true;$('rstBtn').textContent='Click again to erase all progress';return}S={mods:{},review:S.review,name:S.name};save();location.hash='#'+hashOf(order[0]);say('Your progress was reset')};
 };
@@ -498,7 +509,7 @@ const route=()=>{
 addEventListener('hashchange',route);
 
 /* the statusing picture used by module 3.3 */
-const PIC=`<div class="pic" aria-label="The three update conditions"><div class="tabs" role="tablist" id="tabs"></div><div class="gantt" id="gantt"></div><div class="fields"><div><h3 id="fTitle"></h3><p id="fBody"></p></div><div class="fl" id="fList"></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Actual</span><span><i style="background:var(--green)"></i>Remaining</span><span><i style="background:var(--red)"></i>Critical</span><span><i style="background:var(--spot)"></i>Last week</span><span><i class="ln" style="background:var(--blue)"></i>Data date</span><span>Sample garage dates</span></div></div>`;
+const PIC=`<div class="pic" aria-label="The three update conditions"><div class="tabs" role="tablist" id="tabs"></div><div class="gantt" id="gantt"></div><div class="fields"><div><h3 id="fTitle"></h3><p id="fBody"></p></div><div class="fl" id="fList"></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Actual</span><span><i style="background:var(--green)"></i>Remaining</span><span><i style="background:var(--red)"></i>Critical</span><span><i style="background:var(--spot)"></i>Last week</span><span><i class="ln" style="background:var(--blue)"></i>Data date</span><span>Example dates only. Use the dates in Practice for your garage.</span></div></div>`;
 function initPic(){
   const D=21,DD=7,pct=d=>(d/D*100)+'%';
   const cases=[
