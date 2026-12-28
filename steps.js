@@ -4,7 +4,16 @@
 window.COURSE.pics={"1.1.1":[731,136],"1.1.2":[714,600],"1.1.3":[507,561],"1.1.4":[499,505],"1.1.5":[1162,505],"1.2.2":[782,226],"1.2.3":[731,298],"1.2.4":[714,751],"1.2.5":[663,680],"1.2.6":[1145,320],"1.2.7":[745,280],"1.2.8":[1200,304],"1.3.1":[388,425],"1.3.2":[986,255],"1.3.3":[493,216],"1.3.4":[722,381],"1.3.5":[1012,476],"1.3.6":[706,153],"1.4.2":[521,701],"1.4.3":[521,144],"1.4.4":[1067,360],"1.4.5":[388,536],"1.5.1":[731,400],"1.5.2":[731,248],"1.5.3":[1224,534],"1.5.4":[663,680],"2.1.1":[731,576],"2.1.2":[595,107],"2.1.3":[876,626],"2.1.4":[876,797],"2.1.7":[1088,465],"2.1.8":[1156,546],"2.2.1":[1240,459],"2.2.2":[1556,314],"2.2.3":[816,441],"2.2.4":[510,382],"2.2.5":[2006,473],"2.2.6":[1340,278],"2.3.1":[1138,515],"2.3.2":[985,366],"2.3.3":[714,345],"2.3.4":[1011,408],"2.3.5":[629,366],"2.3.6":[1343,441],"2.4.1":[1019,680],"2.4.2":[629,173],"2.4.3":[1343,842],"2.4.4":[680,87],"2.4.5":[1054,44],"2.4.6":[561,609],"2.5.1":[850,245],"2.5.2":[1271,591],"2.5.3":[1054,97],"2.5.4":[663,209],"2.5.5":[1037,378],"2.5.6":[1057,879],"2.5.7":[1020,204],"2.6.1":[1300,408],"2.6.2":[1054,145],"2.6.3":[799,813],"2.6.4":[728,170],"2.6.5":[1326,411],"2.6.6":[1057,497],"2.7.1":[510,774],"2.7.2":[1122,382],"2.7.3":[952,492],"2.7.4":[1097,731],"2.7.5":[1192,250],"2.7.6":[816,620],"2.7.7":[926,299],"2.8.1":[815,680],"2.8.2":[1190,164],"2.8.3":[588,731],"2.8.4":[1292,156],"2.8.5":[1250,400],"2.8.6":[1802,463],"2.8.7":[629,468],"2.9.1":[1309,810],"2.9.2":[867,122],"2.9.3":[536,122],"2.9.4":[1309,199],"2.9.5":[816,326],"2.9.6":[2040,292],"2.10.2":[836,956],"2.10.3":[1343,1266],"2.10.4":[731,294],"2.10.5":[651,85],"2.10.6":[918,173],"2.10.7":[988,832],"2.11.1":[1054,400],"2.11.2":[1067,263],"2.11.3":[836,884],"2.11.5":[832,408],"2.11.6":[940,357],"2.12.1":[1057,556],"2.12.2":[1326,411],"2.12.3":[1309,199],"2.12.4":[1231,583],"2.12.5":[1190,204],"2.12.6":[988,832],"3.1.1":[1087,609],"3.1.2":[1165,789],"3.1.3":[1221,928],"3.1.4":[952,684],"3.1.5":[1291,789],"3.2.1":[493,680],"3.2.2":[493,209],"3.2.3":[1220,1138],"3.2.4":[1074,226],"3.2.5":[473,68],"3.2.6":[1714,548],"3.3.1":[1260,1067],"3.3.2":[1479,371],"3.3.3":[1260,371],"3.3.4":[1260,371],"3.3.5":[1260,371],"3.3.6":[952,433],"3.3.7":[836,971],"3.4.1":[836,884],"3.4.2":[836,884],"3.4.3":[832,221],"3.4.4":[1309,586],"3.4.5":[1057,480],"3.4.6":[934,532],"3.5.1":[493,680],"3.5.2":[1530,238],"3.5.4":[646,156],"3.5.5":[988,832],"3.5.6":[654,87],"3.6.1":[1057,658],"3.6.2":[1260,1067],"3.6.3":[561,609],"3.6.5":[561,609],"3.6.6":[1194,1305],"3.7.1":[1165,609],"3.7.2":[994,215],"3.7.4":[1291,789],"3.7.5":[1070,246],"3.7.6":[1260,371],"3.7.7":[1135,216],"3.8.1":[985,259],"3.8.2":[629,187],"3.8.3":[588,581],"3.8.4":[588,314],"3.8.6":[922,609],"3.8.7":[1291,789]};
 {
 const st=(id,a)=>{window.COURSE.mods[id].steps=a.map(([t,d,see],i)=>({t,do:d,see,pic:window.COURSE.pics[id+'.'+(i+1)]?'s-'+id.replace('.','-')+'-'+(i+1):null,size:window.COURSE.pics[id+'.'+(i+1)]}))};
-const ACT='Open your project, then the main menu (three lines, top left) → **Schedule** → **Activities**.';
+/* Which OPC project each module is done in. Shown at the top of Step by step. sw = you change projects here. */
+const FIND='Not in it? Click the project name in the blue bar → **Project**, then pick it.';
+const TANK={n:'Tank Design Build, with your name on it',t:FIND},GAR={n:'Garage (Your Name)',t:FIND};
+window.COURSE.proj={'1.4':TANK,'1.5':TANK,
+'2.1':{n:'Template (Your Name)',sw:1,t:'You make this one in the steps below, and only this module uses it. In 2.2 you go back to the tank project.'},
+'2.2':{n:TANK.n,sw:1,t:'You\'re done with the Template project from 2.1. Go back to the tank project you used in Level 1 and stay in it through 2.9.'},
+'2.10':{n:'Garage (Your Name)',sw:1,t:'You\'re done with the tank project. You make the garage in step 1 and stay in it for the rest of the course.'}};
+['2.3','2.4','2.5','2.6','2.7','2.8','2.9'].forEach(i=>window.COURSE.proj[i]=TANK);
+['2.11','2.12','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8'].forEach(i=>window.COURSE.proj[i]=GAR);
+const ACT=p=>`Open your ${p} project, then the main menu (three lines, top left) → **Schedule** → **Activities**.`;
 const VIEW=v=>`Click the box that starts with **View:** above the grid and pick **${v}** under Workspace.`;
 
 st('1.1',[
@@ -47,7 +56,7 @@ st('1.4',[
 st('1.5',[
 ['Open the workspace list',['Click the object selector.','Click **Workspace** on the left side of the list.'],'Two workspaces: **Training** (TRNG) and **Projects** (PROJ). Admins see more above them, so yours says <Restricted Workspace> underneath.'],
 ['Open the Training workspace',['Click **Training**.','Practice projects belong here. **Projects** holds the live jobs, so don\'t practice in it.'],'**Training** in the blue bar.'],
-['Check your permission set',['Open your training project.','Main menu → **Project Team** → **Security**. Scroll the menu down if you don\'t see it.','Read the **Project Permission Sets** column on your row.'],'A name like **GBC PS-PJ L2 R26.02**: project level, Level 2, then the revision.'],
+['Check your permission set',['Open your tank training project.','Main menu → **Project Team** → **Security**. Scroll the menu down if you don\'t see it.','Read the **Project Permission Sets** column on your row.'],'A name like **GBC PS-PJ L2 R26.02**: project level, Level 2, then the revision.'],
 ['Spot workspace and project items',['On the Activities page, click the **View:** box.','Read the headings: **Standard** is Oracle\'s, **Workspace** is Goodwin\'s. **Project** and **Personal** appear once someone saves one.'],'Nine Goodwin views under Workspace, each with a w after its number.'],
 ['Ask for what you can\'t do',['Need a program, a workspace, a P6 export, a changed workspace view, or a teammate added to a project? Ask the enablement team.'],'A gray or missing button usually means your permission set doesn\'t include it.']
 ]);
@@ -60,11 +69,11 @@ st('2.1',[
 ['Finish the form',['Click **Next** once per page. On **What\'s Included**, everything is already ticked, so leave it.','On **User and Group Access**, OPC adds the template\'s manager for you. Take them off. Admins can see every project anyway. Add teammates here if you need them.','Go on through **Permission Sets** and **Companies** to **Summary**. Check it, then click **Add Project**.'],'Your project in the Training list. Click **Next** slowly: from the second page on, a **Finish** button sits right beside it and makes the project early.'],
 ['Change yourself to Level 2',['Open the new project, then main menu → **Project Team** → **Security**.','On your row, double-click **Administrator** under **Project Permission Sets**, type L2 and pick the **GBC PS-PJ L2** set.','Save it. It locks once it\'s saved, so check it first.'],'**GBC PS-PJ L2** on your row. OPC makes you the administrator of any project you create, and an administrator can delete the whole project by accident.'],
 ['Fill in the project codes',['Back on the Projects list, click the **View:** box and pick **02w Project Codes Assignment**.','On your row, fill in **GBC Current Project Phase**, **GBC Market**, **GBC Delivery Method**, **GBC Project Size Estimate** and **Construction Value**.'],'No blanks in the GBC columns on your row.'],
-['Add the location',['Open the project, then main menu → **Summary & Settings**.','On **Details**, scroll to **Location**, type the address and click **Locate**.'],'A pin on the map.']
+['Add the location',['Open your Template project, then main menu → **Summary & Settings**.','On **Details**, scroll to **Location**, type the address and click **Locate**.'],'A pin on the map. That\'s the last thing you do in this project.']
 ]);
 
 st('2.2',[
-['Open Summary & Settings',['Open your project.','Main menu → **Summary & Settings**. It\'s below the apps, so scroll the menu if you need to.'],'A page titled **Summary & Settings: Details**, with a list on the left.'],
+['Open Summary & Settings',['Click the project name in the blue bar → **Project**, and pick **Tank Design Build** with your name on it.','Main menu → **Summary & Settings**. It\'s below the apps, so scroll the menu if you need to.'],'A page titled **Summary & Settings: Details**, with a list on the left.'],
 ['Add a description',['On **Details**, type one or two sentences in **Description**.','Check **Status**, **Calendar** and **Data Date** on the same page.'],'The calendar here is the one new activities will use.'],
 ['Look over the settings',['Click **Settings** in the list on the left.','Read the **Activity Defaults** tab, then **Calculations** and **Schedule Health Check**.','Look, don\'t change. These came from Template 0.'],'Duration Type reads **Fixed Duration & Units/Time**.'],
 ['Open the risk register',['Main menu → **Risk** → **Risk Register**. Risk is its own app, above Schedule.'],'A list of risks with a details panel below it.'],
@@ -82,7 +91,7 @@ st('2.3',[
 ]);
 
 st('2.4',[
-['Open BL01w',[ACT,VIEW('BL01w Baseline Dev')],'Columns for Type, Calendar, Plan Dur, Predecessor Details and Successor Details.'],
+['Open BL01w',[ACT('tank'),VIEW('BL01w Baseline Dev')],'Columns for Type, Calendar, Plan Dur, Predecessor Details and Successor Details.'],
 ['Add an activity',['Click the WBS row it belongs to, or the activity it should follow.','Press Insert. Or right-click and choose **Add Activity Below** (on a WBS row) or **Add Below** (on an activity).'],'A new row with the next ID already filled in.'],
 ['Fill in the required fields',['In the details panel below the grid, click **General**.','Type the **Name**, starting with a verb.','Pick the **Type** and the **Calendar**.','Type the duration in the grid\'s **Plan Dur** column.'],'Red stars mark the fields you can\'t skip.'],
 ['Pick the right type',['Click the **Type** list on the **General** tab.','Start or Finish Milestone for an event, Activity Dependent for normal work, Level of Effort for work like PM and admin that runs alongside the job. WBS Summary only rolls up the dates of the activities in its element.'],'Milestones turn into diamonds in the grid.'],
@@ -120,7 +129,7 @@ st('2.7',[
 ]);
 
 st('2.8',[
-['Open BL03w in grid layout',[ACT,VIEW('BL03w Baseline Dev w/ Resource'),'Click **Layout** and choose **Grid**.'],'The bars disappear and you get the full width for columns.'],
+['Open BL03w in grid layout',[ACT('tank'),VIEW('BL03w Baseline Dev w/ Resource'),'Click **Layout** and choose **Grid**.'],'The bars disappear and you get the full width for columns.'],
 ['Open the Assign Resources window',['Click the activity.','Click the **Resource Assignments** tab below the grid, then **Assign…**','Shortcut: Ctrl+Alt+R. Or right-click the activity → **Assign** → **Resources…**'],'A window titled **Assign Resources**.'],
 ['Pick and assign',['Beside **Filter By**, choose **Workspace** for everything, or **Project** for what this job already uses.','Search by name, such as laborer or excavator.','Click the resource, then **Assign**. Do it again for the next one.'],'Each resource on its own row in the tab.'],
 ['Set the crew size',['In the **Resource Assignments** tab, find **Planned Units/Time**.','8h/d is one person. For two laborers, type 16h/d or assign Laborer twice.'],'**Planned Units** goes up to match.'],
@@ -176,7 +185,7 @@ st('3.1',[
 ]);
 
 st('3.2',[
-['Pick the view',[ACT,'Click the **View:** box and pick **RP01w Owner Schedule Printout** or **RP02w Subcontractor Printout**.'],'Short, clean columns made for paper.'],
+['Pick the view',[ACT('garage'),'Click the **View:** box and pick **RP01w Owner Schedule Printout** or **RP02w Subcontractor Printout**.'],'Short, clean columns made for paper.'],
 ['Make your own copy if you need changes',['Click the **View:** box → **Reset View**, if it isn\'t gray.','Click it again → **Save View As…** and use your initials.'],'Your copy under **Personal** in the list.'],
 ['Open Print Options and check it',['Click the printer icon above the grid.','RP01w already has the Goodwin settings: **Tabloid**, **Landscape**, 0.25in margins and **Fit to 1 pages wide**.','Scroll down to check **Repeat Column Headers** and **Show Row Numbers**.'],'A preview of the pages, with the Goodwin logo in the footer.'],
 ['Check the header and footer',['Look for the data date, project name, print date and your name at the top.','To change one, click **Edit Header** or **Edit Footer** on the preview.'],'The view\'s name in the footer, like RP01w Owner Schedule Printout.'],
@@ -185,7 +194,7 @@ st('3.2',[
 ]);
 
 st('3.3',[
-['Open UP01w',[ACT,VIEW('UP01w Update - Schedule Input')],'Four dark yellow columns: **Actual Start**, **Rem Dur**, **Expected Finish** and **Actual Finish**. Those are the ones you type in.'],
+['Open UP01w',[ACT('garage'),VIEW('UP01w Update - Schedule Input')],'Four dark yellow columns: **Actual Start**, **Rem Dur**, **Expected Finish** and **Actual Finish**. Those are the ones you type in.'],
 ['Check the spotlight',['Look for the light yellow rows and the yellow band behind the bars.','Work down the light yellow rows from top to bottom.'],'Every light yellow row should have moved since last week.'],
 ['Finished activities',['Click **Actual Start** and enter the date.','Click **Actual Finish** and enter the date.'],'**Activity Status** changes to Completed and **Rem Dur** drops to 0d.'],
 ['In-progress activities',['Enter the **Actual Start**.','Type what\'s left in **Rem Dur**, like 3d.'],'**Activity Status** changes to In Progress.'],
@@ -204,7 +213,7 @@ st('3.4',[
 ]);
 
 st('3.5',[
-['Open UP02w',[ACT,VIEW('UP02w Update - Resource Input')],'Only activities with resources. The mark on the funnel means the view filters out the rest.'],
+['Open UP02w',[ACT('garage'),VIEW('UP02w Update - Resource Input')],'Only activities with resources. The mark on the funnel means the view filters out the rest.'],
 ['Enter actual hours',['Click an activity, then the **Resource Assignments** tab.','Scroll that tab to the right to reach the actual units.','Type each resource\'s hours from the daily reports.'],'One row per resource.'],
 ['Adjust what\'s left',['In the same row, update the remaining units or remaining units/time from the field\'s forecast.'],'At completion changes with it.'],
 ['Check at completion',['Compare at completion to **Planned Units**.'],'At completion equals actual plus remaining.'],

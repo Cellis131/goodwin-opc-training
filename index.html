@@ -135,6 +135,8 @@ button{font:inherit;color:inherit}
 .steps p.see{margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--blue-2);font-size:14px}
 .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto;}
+.proj{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;background:var(--panel)}.proj b{font-size:16px}.proj p{margin:2px 0 0;font-size:15px}
+.proj.sw{background:var(--spot);border-color:transparent;color:var(--spot-ink)}
 .hint{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:70ch}
 .zoom .card{max-width:min(1500px,96vw);padding:14px}
 .zoom .pan{overflow:auto;max-height:78vh;clear:both}
@@ -279,12 +281,12 @@ svg .flt{fill:none;stroke:var(--green);stroke-dasharray:4 3}
 <div class="dlg zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zCap"><div class="card"><button class="btn x" id="zClose">Close</button><div id="zCap" style="margin:6px 0 12px;font-size:15px"></div><div class="pan"><img id="zImg" alt=""></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="c1.js?v=20261228h"></script>
-<script src="c2.js?v=20261228h"></script>
-<script src="c3.js?v=20261228h"></script>
-<script src="steps.js?v=20261228h"></script>
-<script src="ref.js?v=20261228h"></script>
-<script src="figs.js?v=20261228h"></script>
+<script src="c1.js?v=20261228i"></script>
+<script src="c2.js?v=20261228i"></script>
+<script src="c3.js?v=20261228i"></script>
+<script src="steps.js?v=20261228i"></script>
+<script src="ref.js?v=20261228i"></script>
+<script src="figs.js?v=20261228i"></script>
 <script>
 {
 const C=window.COURSE;
@@ -294,6 +296,7 @@ if(!C||!C.mods){$('view').innerHTML='<p style="padding:40px">The course content 
 const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 const figHtml=id=>{const f=(C.figs||{})[id];return f?`<div class="figbox"><h2>${esc(f.h)}</h2>${f.b}</div>`:''};
 const garHtml=id=>{const g=(C.garageIn||{})[id];return g?`<details class="gar" open><summary>Garage project sheet</summary>${g.map(k=>C.garage[k]).join('').replace(/(id="|url\(#)ah/g,'$1gah')}<p style="margin-top:14px"><a href="#r-5">Open the full sheet</a></p></details>`:''};
+const projHtml=id=>{const p=(C.proj||{})[id];return p?`<div class="proj${p.sw?' sw':''}"><b>${p.sw?'Switch projects. Work in':'Work in'}: ${esc(p.n)}</b><p>${rich(p.t)}</p></div>`:''};
 const norm=x=>Array.isArray(x)?{t:x[0],do:[x[1]]}:{...x,img:x.pic};
 const KEY='opc-course-v1';
 let S={};
@@ -382,8 +385,9 @@ const viewModule=id=>{
       ${vids.length?vids.map(([t,n,u])=>`<a class="vid" href="${esc(u)}" target="_blank" rel="noopener">${play}<span><b>${esc(t)}</b><small>Oracle University · ${n} min · free Oracle account</small></span></a>`).join(''):''}
     </div></div></section>
   <section class="part" data-part="2"><h2>Step by step</h2>
+    ${projHtml(id)}
     ${m.steps.some(x=>x.img)?'<p class="hint">Bold words are what you\'ll see on the screen. In the pictures, the pink letters match the lettered clicks. Select a picture to enlarge it. Names are covered, and your dates will differ.</p>':''}
-    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228h" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228h" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
+    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228i" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228i" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
     <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
   </section>
   <section class="part" data-part="3"><h2>Practice</h2><div class="prac"><div class="intro"><p>${esc(m.prac.intro)}</p></div><div id="pracBox"></div></div>${garHtml(id)}</section>
