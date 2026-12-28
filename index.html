@@ -75,7 +75,7 @@ button{font:inherit;color:inherit}
   <a class="btn" id="myBtn" href="#progress" style="display:inline-flex;align-items:center;text-decoration:none"><span class="long">My progress</span><span class="short">Progress</span></a>
   <button class="btn go" id="ckOpen"><span class="long">Update checklist</span><span class="short">Checklist</span></button>
 </header>
-<div class="note" id="revNote" hidden><span>Reviewer mode: every module is unlocked and the screenshot, clip and slide placeholders are showing. Learners don't see this.</span><button id="reviewOff">Turn off reviewer mode</button></div>
+<div class="note" id="revNote" hidden><span>Reviewer mode: every module is unlocked and notes show where a screen still needs checking or a picture, clip or slide is missing. Learners don't see this.</span><button id="reviewOff">Turn off reviewer mode</button></div>
 
 <div class="shell">
 <nav class="rail" id="rail" aria-label="Course outline"><div class="find" role="search"><input id="q" type="search" placeholder="Search the course" aria-label="Search the course" autocomplete="off"></div><div id="outline"></div></nav>
@@ -123,13 +123,26 @@ button{font:inherit;color:inherit}
 .none{color:var(--mute);font-size:15px;margin:0}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
-.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) 240px;gap:4px 16px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.15fr);gap:10px 18px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:14px}
 .steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Barlow,sans-serif;font-size:17px}
 .steps h3{font-size:18px;margin-bottom:4px}
 .steps p{margin:0;font-size:15px}
 .steps .ph{min-height:96px;padding:10px}
-.steps.bare>li{grid-template-columns:40px minmax(0,1fr)}
-@media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .ph{grid-column:2}}
+@media(max-width:900px){.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps .ph,.steps .shot,.steps .chk{grid-column:2}}
+.steps>li.widepic{grid-template-columns:40px minmax(0,1fr)}
+.steps>li.widepic .shot{grid-column:1/-1}
+.steps>li.nopic{grid-template-columns:40px minmax(0,1fr)}
+.do{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.do li::marker{color:var(--mute)}
+.steps p.see{margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--blue-2);font-size:14px}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;}
+.steps .chk{grid-column:2/-1;background:var(--spot);color:var(--spot-ink);border-radius:8px;padding:8px 12px;font-size:14px}
+.hint{margin:0 0 14px;color:var(--mute);font-size:15px;max-width:70ch}
+.zoom .card{max-width:min(1500px,96vw);padding:14px}
+.zoom .pan{overflow:auto;max-height:78vh;clear:both}
+.zoom img{display:block;max-width:100%;height:auto;min-width:min(700px,100%);background:#fff;border-radius:6px}
+@media(max-width:600px){.steps>li{grid-template-columns:34px minmax(0,1fr);padding:12px}.steps .shot,.steps .ph,.steps .chk{grid-column:1/-1}}
 .std{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:28px}
 .std div{border-radius:12px;padding:14px 16px;background:var(--blue-2)}
 .std div.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
@@ -240,11 +253,13 @@ td input,.tasks input{width:22px;height:22px;accent-color:var(--green);cursor:po
     <p style="margin-top:14px">Changes found at the end? Save a scenario and go to Step 2. No changes? Save the update baseline and you're done. <a href="#r-1" id="ckFull">Full checklist with Steps 2 and 3</a></p>
   </div>
 </div>
+<div class="dlg zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zCap"><div class="card"><button class="btn x" id="zClose">Close</button><div id="zCap" style="margin:6px 0 12px;font-size:15px"></div><div class="pan"><img id="zImg" alt=""></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="c1.js"></script>
 <script src="c2.js"></script>
 <script src="c3.js"></script>
+<script src="steps.js"></script>
 <script src="ref.js"></script>
 <script>
 {
@@ -252,6 +267,8 @@ const C=window.COURSE;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!C||!C.mods){$('view').innerHTML='<p style="padding:40px">The course content didn\'t load. Refresh the page to try again.</p>';throw new Error('content missing')}
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const norm=x=>Array.isArray(x)?{t:x[0],do:[x[1]],sh:x[2]}:{...x,img:x.pic};
 const KEY='opc-course-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
@@ -297,6 +314,10 @@ const openCk=()=>{dlg.classList.add('open');$('ckClose').focus()};
 const closeCk=()=>{dlg.classList.remove('open');$('ckOpen').focus()};
 $('ckOpen').onclick=openCk;$('ckClose').onclick=closeCk;$('ckFull').onclick=()=>closeCk();
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeCk()});
+const zm=$('zoom');let zFrom=null;const zShut=()=>{zm.classList.remove('open');if(zFrom)zFrom.focus()};
+$('zClose').onclick=zShut;zm.addEventListener('click',e=>{if(e.target===zm)zShut()});
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;zFrom=b;$('zImg').src=b.dataset.src;$('zImg').alt=b.querySelector('img').alt;const q=norm(M(cur).steps[b.dataset.n]);$('zImg').style.width=q.size[0]+'px';$('zCap').innerHTML=`<b>${esc(q.t)}</b><ol class="do" type="a">${q.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`;zm.classList.add('open');$('zClose').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zm.classList.contains('open'))zShut()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open'))closeCk()});
 $('menuBtn').onclick=()=>{const o=$('rail').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
 $('rail').addEventListener('click',e=>{if(e.target.closest('a')&&$('q').value){$('q').value='';drawRail()}if(e.target.closest('a')&&innerWidth<=860){$('rail').classList.remove('open');$('menuBtn').setAttribute('aria-expanded',false)}});
@@ -328,7 +349,8 @@ const viewModule=id=>{
       ${m.clip&&S.review?`<div class="ph wide"><div><b>Goodwin clip: ${esc(m.clip)}</b>Silent screen clip from the garage project</div></div><span class="tag todo">Clip to record</span>`:''}
     </div></div></section>
   <section class="part" data-part="2"><h2>Step by step</h2>
-    <ol class="steps${S.review?'':' bare'}">${m.steps.map(([t,p,sh])=>`<li><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div>${S.review?`<div class="ph"><div><b>Screenshot</b>${esc(sh)}</div></div>`:''}</li>`).join('')}</ol>
+    ${m.steps.some(x=>x.img)?'<p class="hint">Bold words are what you\'ll see on the screen. In the pictures, the pink letters match the lettered clicks. Select a picture to enlarge it. Names are covered, and your dates will differ.</p>':''}
+    <ol class="steps">${m.steps.map(x=>{x=norm(x);const ph=S.review&&!x.img;return `<li class="${x.img||ph?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:ph?`<div class="ph"><div><b>Screenshot</b>${esc(x.sh||'No picture yet')}</div></div>`:''}${S.review&&x.chk?`<div class="chk"><b>Check on screen:</b> ${esc(x.chk)}</div>`:''}</li>`}).join('')}</ol>
     <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
     ${S.review?`<div class="ph slide"><div><b>Roger's slide: ${esc(m.slide)}</b>Josh to insert from the course deck</div></div>`:''}
   </section>
@@ -394,7 +416,7 @@ const viewRef=id=>{
 };
 
 /* search: every module's text and the reference pages */
-const IDX=[...order.map(id=>{const m=M(id);return {id,t:m.t,txt:[m.t,...m.goals,...(m.ideas||[]).flat(),...m.why,...m.steps.map(x=>x[0]+'. '+x[1]),...m.tips.map(x=>x[0]+'. '+x[1]),...m.quiz.map(x=>x[3])].join(' \u2022 ')}}),
+const IDX=[...order.map(id=>{const m=M(id);return {id,t:m.t,txt:[m.t,...m.goals,...(m.ideas||[]).flat(),...m.why,...m.steps.map(x=>{x=norm(x);return (x.t+'. '+x.do.join(' ')+' '+(x.see||'')).replace(/\*\*/g,'')}),...m.tips.map(x=>x[0]+'. '+x[1]),...m.quiz.map(x=>x[3])].join(' \u2022 ')}}),
   ...C.refOrder.map(id=>{const r=C.refs[id];return {id,t:r.t,txt:[r.t,r.lead,...r.blocks.flatMap(b=>[b.h||'',...(b.list||[]),...(b.terms||[]).map(x=>x.join(': ')),...(b.rows||[]).map(x=>x.join(', ')),...(b.p||[])])].join(' \u2022 ')}})];
 const hl=(t,w)=>esc(t).replace(new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'),'<mark>$1</mark>');
 const search=()=>{const q=$('q').value.trim().toLowerCase();if(!q){drawRail();return}

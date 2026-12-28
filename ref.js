@@ -2,7 +2,7 @@ window.COURSE.refs={
 'R1':{t:'Weekly update checklist',lead:'The three steps of every Goodwin weekly update, in order. Open this from the Update checklist button any time.',blocks:[
  {h:'Step 1 · Status what happened',list:window.COURSE.checklist.step1},
  {h:'Step 2 · Elective revisions',list:['Create a scenario named UMW##.1 before any change','Make recovery, logic or duration changes in the scenario','Compare the scenario to the current schedule','Agree the change, then make it in the current schedule','Note every change in a discussion or the narrative']},
- {h:'Step 3 · Close out',list:['Schedule and run the health check one more time','Save the weekly baseline as YYMMDD-W#, update weekly category, type Current','Print RP01W for the owner and RP02W for subs','Send the narrative with the printout']},
+ {h:'Step 3 · Close out',list:['Schedule and run the health check one more time','Save the weekly baseline as YYMMDD-W#, category 80 - Internal Weekly Updates, type Current','Print RP01w for the owner and RP02w for subs','Send the narrative with the printout']},
  {h:'Decision questions',terms:[['Did it start?','Yes: actual start. No: leave blank and note why.'],['Did it finish?','Yes: actual finish. No: remaining duration or expected finish.'],['Is there a committed date more than a week out?','Use expected finish.'],['Does the plan need to change?','Yes: Step 2 in a scenario. No: Step 3.']]}
 ]},
 'R2':{t:'Health check warnings and fixes',lead:'What the schedule health check and scheduling log flag, and how to fix each one.',blocks:[
@@ -17,7 +17,7 @@ window.COURSE.refs={
   ['Relationship types','Share of finish-to-start links','Aim for 90% or more finish-to-start.'],
   ['Out-of-sequence progress','Work started before its predecessor finished','Check actuals, then adjust logic with an FF.'],
   ['Invalid progress','Actuals after the data date or remaining before it','Correct the actual dates.'],
-  ['No resources','Construction activity with no crew','Assign resources in BL03W.']]}
+  ['No resources','Construction activity with no crew','Assign resources in BL03w.']]}
 ]},
 'R3':{t:'Goodwin naming standards',lead:'How Goodwin names things in OPC.',blocks:[
  {cols:['Item','Standard','Example'],rows:[
@@ -25,15 +25,16 @@ window.COURSE.refs={
   ['Milestone IDs','Uppercase M prefix, at the top of the WBS','M…'],
   ['Permit IDs','P prefix','P…'],
   ['Activity IDs','Prefix plus numbers in increments, auto-numbered','Next ID filled by Insert'],
+  ['Resource IDs','Specific to general, with dots','LABF.STL.TRADE.LAB.GBC'],
   ['Activity names','Start with a verb','Install roof'],
-  ['Workspace views','Ends in W','BL01W, UP01W, RP01W'],
+  ['Workspace views','Ends in W','BL01w, UP01w, RP01w'],
   ['Project views','Ends in P','BL01P'],
   ['Personal views','Includes your initials','Your copy of a W view'],
-  ['Weekly baseline','YYMMDD-W#, update weekly, Current','261204-W5'],
+  ['Weekly baseline','YYMMDD-W#, category 80, Current','261204-W5'],
   ['Scenarios','UMW##.#','UMW03.1'],
   ['Change management WBS','CM element; each change from the CMAR template','CM, then CM01'],
-  ['Permission sets','PS-PJ-level-release','PS-PJ-L2-R26.02']]},
- {h:'Standard views',terms:[['BL01W','Baseline development'],['BL03W','Baseline development with resourcing'],['UP01W','Schedule input'],['UP02W','Resource input'],['RP01W','Owner printout'],['RP02W','Subcontractor printout, float hidden'],['CM01W','Comparison to original baseline'],['CM02W','Comparison to current baseline']]}
+  ['Permission sets','GBC PS-PJ level release','GBC PS-PJ L2 R26.02']]},
+ {h:'Standard views',terms:[['BL01w','Baseline development'],['BL03w','Baseline development with resourcing'],['UP01w','Schedule input'],['UP02w','Resource input'],['RP01w','Owner printout'],['RP02w','Subcontractor printout, float hidden'],['CM01w','Comparison to original baseline'],['CM02w','Comparison to current baseline']]}
 ]},
 'R4':{t:'Glossary',lead:'Terms used in this course.',blocks:[
  {terms:[
