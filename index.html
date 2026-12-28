@@ -276,12 +276,12 @@ svg .flt{fill:none;stroke:var(--green);stroke-dasharray:4 3}
 <div class="dlg zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zCap"><div class="card"><button class="btn x" id="zClose">Close</button><div id="zCap" style="margin:6px 0 12px;font-size:15px"></div><div class="pan"><img id="zImg" alt=""></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="c1.js?v=20261228d"></script>
-<script src="c2.js?v=20261228d"></script>
-<script src="c3.js?v=20261228d"></script>
-<script src="steps.js?v=20261228d"></script>
-<script src="ref.js?v=20261228d"></script>
-<script src="figs.js?v=20261228d"></script>
+<script src="c1.js?v=20261228e"></script>
+<script src="c2.js?v=20261228e"></script>
+<script src="c3.js?v=20261228e"></script>
+<script src="steps.js?v=20261228e"></script>
+<script src="ref.js?v=20261228e"></script>
+<script src="figs.js?v=20261228e"></script>
 <script>
 {
 const C=window.COURSE;
@@ -368,12 +368,12 @@ const viewModule=id=>{
   <section class="part" data-part="1"><div class="two">
     <div class="why"><h2>Why this matters</h2>${m.why.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     <div class="media"><span class="tag">${vids.length?'Watch':'Practice'}</span>
-      ${vids.length?'':'<p class="none">No Oracle video covers this topic. Practice in your garage project is the best way to learn it.</p>'}
+      ${vids.length?'':'<p class="none">No Oracle video covers this topic. The steps and the practice cover it.</p>'}
       ${vids.length?vids.map(([t,n,u])=>`<a class="vid" href="${esc(u)}" target="_blank" rel="noopener">${play}<span><b>${esc(t)}</b><small>Oracle University · ${n} min · free Oracle account</small></span></a>`).join(''):''}
     </div></div></section>
   <section class="part" data-part="2"><h2>Step by step</h2>
     ${m.steps.some(x=>x.img)?'<p class="hint">Bold words are what you\'ll see on the screen. In the pictures, the pink letters match the lettered clicks. Select a picture to enlarge it. Names are covered, and your dates will differ.</p>':''}
-    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228d" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228d" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
+    <ol class="steps">${m.steps.map(x=>{x=norm(x);return `<li class="${x.img?'':'nopic'}${x.img&&(x.size[0]>1050||x.size[0]/x.size[1]>2.6)?' widepic':''}"><div><h3>${esc(x.t)}</h3>${x.do.length>1||x.img?`<ol class="do" type="a">${x.do.map(d=>`<li>${rich(d)}</li>`).join('')}</ol>`:`<p>${rich(x.do[0])}</p>`}${x.see?`<p class="see"><b>You should see:</b> ${rich(x.see)}</p>`:''}</div>${x.img?`<button class="shot" style="max-width:${Math.round(x.size[0]/1.25)}px" data-src="img/${x.img}.jpg?v=20261228e" data-n="${m.steps.indexOf(m.steps.find(y=>y.pic===x.img))}" aria-label="Enlarge picture: ${esc(x.t)}"><img src="img/${x.img}.jpg?v=20261228e" width="${x.size[0]}" height="${x.size[1]}" alt="OPC screen for: ${esc(x.t)}. ${esc(x.do.map((d,i)=>'abcdefgh'[i]+', '+d).join(' ').replace(/\*\*/g,''))}" loading="lazy"></button>`:''}</li>`}).join('')}</ol>
     <div class="std">${m.tips.map(([t,p,w])=>`<div class="${w?'warn':''}"><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
   </section>
   <section class="part" data-part="3"><h2>Practice</h2><div class="prac"><div class="intro"><p>${esc(m.prac.intro)}</p></div><div id="pracBox"></div></div>${garHtml(id)}</section>

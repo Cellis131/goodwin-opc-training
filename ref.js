@@ -2,7 +2,7 @@ window.COURSE.refs={
 'R1':{t:'Weekly update checklist',lead:'The three steps of every Goodwin weekly update, in order. Open this from the Update checklist button any time.',blocks:[
  {h:'Step 1 · Status what happened',list:window.COURSE.checklist.step1},
  {h:'Step 2 · Elective revisions',list:['Create a scenario named UMW##.1 before any change','Make recovery, logic or duration changes in the scenario','Compare the scenario to the current schedule','Agree the change, then make it in the current schedule','Note every change in a discussion or the narrative']},
- {h:'Step 3 · Close out',list:['Schedule and run the health check one more time','Save the weekly baseline as YYMMDD-W#, category 80 - Internal Weekly Updates, type Current','Print RP01w for the owner and RP02w for subs','Send the narrative with the printout']},
+ {h:'Step 3 · Close out',list:['Schedule and run the health check one more time','Save the weekly baseline (job number, data date, week number), category 80 - Internal Weekly Updates, type Current','Print RP01w for the owner and RP02w for subs','Send the narrative with the printout']},
  {h:'Decision questions',terms:[['Did it start?','Yes: actual start. No: leave blank and note why.'],['Did it finish?','Yes: actual finish. No: remaining duration or expected finish.'],['Is there a committed date more than a week out?','Use expected finish.'],['Does the plan need to change?','Yes: Step 2 in a scenario. No: Step 3.']]}
 ]},
 'R2':{t:'Health check warnings and fixes',lead:'What the schedule health check and scheduling log flag, and how to fix each one.',blocks:[
@@ -31,7 +31,7 @@ window.COURSE.refs={
   ['Workspace views','Ends in W','BL01w, UP01w, RP01w'],
   ['Project views','Ends in P','BL01P'],
   ['Personal views','Includes your initials','Your copy of a W view'],
-  ['Weekly baseline','YYMMDD-W#, category 80, Current','261204-W5'],
+  ['Weekly baseline','Job number-YYMMDD-W#, category 80, Current','400-261204-W5'],
   ['Scenarios','UMW##.#','UMW03.1'],
   ['Change management WBS','CM element; each change from the CMAR template','CM, then CM01'],
   ['Permission sets','GBC PS-PJ level release','GBC PS-PJ L2 R26.02']]},
