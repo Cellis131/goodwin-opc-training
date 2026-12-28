@@ -6,7 +6,7 @@ Object.assign(window.COURSE.mods,{
  vids:['2.01.03','2.01.02','2.02.03'],clip:'creating the garage project from Template 0',
  tips:[['One project per job','Versions of the schedule live inside the project as baselines and scenarios, not as extra projects.',''],['No decimals in project IDs','Roger called this out specifically. Use the job number without a decimal.','warn'],['Add teammates while you create it','The new project form has steps for users and permission sets. After that, the Security page has no Add button for Level 2, so ask the enablement team.','warn'],['Imports protect the standards','If you have a P6 file, ask the enablement team to import it rather than trying it yourself.','']],
  slide:'methods of creating a project',
- prac:{intro:'Create your practice project in the training workspace.',items:['Open the Projects list in the training workspace','Create a project from Template 0 named Garage plus your initials','Change the status from Active to Planned and add a location','Fill in the five project codes in the 02w codes view','Open Project Team, Security and find your own permission set']},
+ prac:{intro:'Finish setting up the garage project you made in 1.2.',items:['Open the Projects list in the training workspace','Find your garage project there, copied from Template 0 and named Garage plus your initials','Check that its status is Planned, then add a location','Fill in the five project codes in the 02w codes view','Open Project Team, Security and find your own permission set']},
  quiz:[
   ['What template do Goodwin projects start from?',['A blank project','Template 0','Last year\'s job','A P6 export'],1,'Template 0 carries the standard settings, calendars and codes.'],
   ['Where should you learn to add a project?',['From a baseline','From the Projects list','From the Gantt chart','From Preferences'],1,'Object selector, Project, View Projects List, then Add.'],
@@ -22,7 +22,7 @@ Object.assign(window.COURSE.mods,{
  vids:[],clip:'Summary and Settings page tour',
  tips:[['Settings are standards','Calculation and health check settings come from Template 0. Ask before you change them.','warn'],['Every risk gets a category','PESTLE categories (political, economic, social, technological, legal, environmental) make the register sortable.',''],['Review on a schedule','Set a review frequency for each risk so it doesn\'t sit stale.','']],
  slide:'risk types and schedule classification levels',
- prac:{intro:'Do these in your garage project.',items:['Open Summary and Settings and add a project description','Find the default calendar and the schedule calculation settings','Add one threat and one opportunity to the risk register','Give each risk a category, status, identified date and review frequency']},
+ prac:{intro:'Do these in your garage project.',items:['Open Summary and Settings and add a project description','Find the default calendar and the schedule calculation settings','Add the three risks below to the risk register','Give each risk its type, category, status, identified date and review frequency']},
  quiz:[
   ['When should a project\'s risk register start?',['At substantial completion','From the proposal stage on','Only when something goes wrong','After the first update'],1,'Risks belong in the register from the very beginning.'],
   ['Which of these is a risk type in OPC\'s register?',['Opportunity','Invoice','Submittal','Calendar'],0,'Types are threat, opportunity, weather and risk factor.'],
@@ -38,7 +38,7 @@ Object.assign(window.COURSE.mods,{
  vids:['2.03.01'],clip:'adding child and sibling WBS elements',
  tips:[['Turn off the sort first','If Move Up is missing, you\'re sorted by a column. Click the header until the sort clears.',''],['Submittals by package','Group submittals and procurement into packages under pre-construction so each package stays together.',''],['Standardize in templates','Repeatable WBS structures belong in templates the enablement team maintains.','']],
  slide:'WBS hierarchy and schedule levels',
- prac:{intro:'Build this in your garage project.',items:['Add a Milestones element at the top','Add Pre-construction, Startup and Construction elements below it','Add a child element under Construction','Move an element with Alt+Up after clearing the sort','Copy one element and paste it with renumbering']},
+ prac:{intro:'Build this in your garage project.',items:['Add a Milestones element at the top','Add Pre-construction (PC), Startup (SU) and Construction elements below it','Add Exterior (EX) under Construction','Move an element with Alt+Up after clearing the sort','Copy one element and paste it with renumbering']},
  quiz:[
   ['What goes at the top of every WBS?',['Construction','Milestones','Punch list','Pre-construction'],1,'A milestone section up front shows key dates first.'],
   ['Move Up is missing on the Activities page. Why?',['You\'re not an admin','The grid is sorted by a column','The WBS is locked','You\'re in a baseline'],1,'Clear the column sort and Move Up comes back.'],
@@ -48,18 +48,18 @@ Object.assign(window.COURSE.mods,{
  ]},
 
 '2.4':{t:'Adding activities',les:'Lesson 6',min:35,
- goals:['Add activities with the required fields','Choose the right activity type','Follow Goodwin\'s activity ID rules','Import activities from Excel'],
+ goals:['Add activities with the required fields','Choose the right activity type','Follow Goodwin\'s activity ID rules','Collect activities with the Excel template'],
  ideas:[['Activity types','Activity dependent, start and finish milestones, level of effort, and WBS summary. The type changes how dates calculate.'],['IDs with prefixes','Letter prefixes tell you where you are, like M for milestones and P for permits, with numbers in increments.'],['Required fields','ID, name, type, calendar, duration and WBS. Without them the activity can\'t schedule correctly.'],['Excel for collaborators','The activity import template lets people without OPC, like a foreman, help build the activity list.']],
  why:['Activities are the work. Clear names, consistent IDs and the right type make a schedule anyone can read, and they keep the scheduler from producing strange dates.','Building with the people who do the work makes the plan real. The Excel import lets subs and foremen contribute even without an OPC license.'],
  vids:['2.03.02','2.03.03','2.03.08'],clip:'adding activities with the Insert key',
  tips:[['Name with a verb','"Install windows and doors" reads better than "Windows."',''],['Increments leave room','Numbering by 10 leaves gaps so you can insert activities later without renumbering.',''],['WBS summaries update themselves','Don\'t give a WBS summary activity its own dates or progress. It rolls up from the activities under it.','warn']],
  slide:'activity types and required fields',
- prac:{intro:'Add these to your garage project.',items:['Add a Notice to Proceed start milestone and a Weather Tight finish milestone','Add three construction activities with verb names, calendars and durations','Add a PM and admin WBS summary activity','Download the activity import template and open it in Excel']},
+ prac:{intro:'Add these to your garage project.',items:['Add a Notice to Proceed start milestone and a Weather Tight finish milestone','Add Install erosion control, Excavate foundation and Install windows and doors from the sheet below, with calendars and durations','Add a PM and admin WBS summary activity','Download the activity import template and open it in Excel']},
  quiz:[
   ['Which type fits PM and admin that spans the whole WBS element?',['Start milestone','WBS summary','Activity dependent','Finish milestone'],1,'A WBS summary spans and rolls up the activities in its element.'],
   ['Why number activities in increments?',['It looks nicer','It leaves room to insert activities later','OPC requires it','To match P6'],1,'Gaps let you add activities without renumbering.'],
   ['What key adds a new activity with auto-numbering?',['Delete','Insert','F9','Tab'],1,'Insert adds a row and fills the next ID.'],
-  ['How can a foreman without OPC help build activities?',['They can\'t','Fill in the Excel import template','Email a photo','Use your login'],1,'The import template lets non-users contribute rows you import.'],
+  ['How can a foreman without OPC help build activities?',['They can\'t','Fill in the Excel import template','Email a photo','Use your login'],1,'The import template lets people without OPC write rows that get imported.'],
   ['Which is the better activity name?',['Roof','Install roof','Roofing stuff','EX120'],1,'Start with a verb and say what the work is.']
  ]},
 
@@ -70,7 +70,7 @@ Object.assign(window.COURSE.mods,{
  vids:['1.01.06'],clip:'building and saving a filter',
  tips:[['Find what\'s missing','A filter for activities with no code value catches gaps before reports go out.',''],['Project filters need project views','A project or personal filter can\'t be saved into a workspace view. Make your own copy of the view first.','warn'],['Long activities get tasks','The health check flags long durations. Breaking them into tasks makes progress easier to see.','']],
  slide:'search operators, codes and filters',
- prac:{intro:'Do these in your garage project.',items:['Search for two words with a space, then an exact phrase in quotes','Create a project activity code with three values and assign them','Save BL01w as a project view ending in P and group it by your code','Create a filter for activities with no code value','Add three tasks to one activity']},
+ prac:{intro:'Do these in your garage project.',items:['Search for two words with a space, then an exact phrase in quotes','Create a project activity code with three values and assign them','Save BL01w as a project view ending in P and group it by your code','Create a filter for activities with no code value','Add the four tasks below to Install windows and doors']},
  quiz:[
   ['In OPC search, what does a space between words mean?',['AND','OR','NOT','Exact phrase'],1,'A space finds either word. Quotes find the exact phrase.'],
   ['Why can\'t you save a filter into BL01w?',['Filters are off','It\'s a workspace view, which Level 2 can\'t save','BL01w is broken','Filters need admin rights everywhere'],1,'Copy it to a project or personal view first.'],
@@ -100,7 +100,7 @@ Object.assign(window.COURSE.mods,{
  ideas:[['Resources at Goodwin','Labor (self-performed trades and staff) and non-labor (company equipment). Material resources aren\'t used.'],['Resources, not roles','Goodwin assigns parent resources like Laborer or Carpenter Foreman instead of roles. Named staff replace placeholders later.'],['Workspace vs. project lists','The workspace list is everything available. The project list fills in automatically from what you assign.'],['The three-legged stool','Duration, units per time and units are tied together. The duration type says which one holds when another changes.']],
  why:['Self-performed labor and company equipment are Goodwin\'s critical resources. Loading them shows whether you have the people and machines to hit the dates.','Durations padded "just in case" inflate crew costs once resources are loaded. Resourcing while you set durations keeps both honest.'],
  vids:[],clip:'touring the labor and equipment resource lists',
- tips:[['Level 2 can\'t see rates','Rates and deleting resources are admin-only. You\'ll still see hours.',''],['Deactivate, don\'t delete','Retired resources get deactivated so history stays intact.',''],['Don\'t pad durations','Extra days on a loaded activity mean extra paid hours on paper.','warn']],
+ tips:[['Level 2 can\'t change rates','Changing rates and deleting resources are admin-only. You work in hours.',''],['Deactivate, don\'t delete','Retired resources get deactivated so history stays intact.',''],['Don\'t pad durations','Extra days on a loaded activity mean extra paid hours on paper.','warn']],
  slide:'resource types and the three-legged stool',
  prac:{intro:'Do these in OPC.',items:['Open Resources, Resource List','In BL03w, open Assign Resources, filter to Workspace and search foreman, laborer and excavator','Click a resource in the Resource List and read its General tab. If your list is empty, come back after 2.8','Set your garage project\'s default duration type to fixed duration and units per time']},
  quiz:[
@@ -118,7 +118,7 @@ Object.assign(window.COURSE.mods,{
  vids:[],clip:'assigning a crew and equipment to one activity',
  tips:[['Project list vs. workspace list','In the assign dialog, project resources are already used here. Workspace resources are everything available.',''],['Read the ID to be sure','LABF is a laborer foreman, LAB a laborer, OP an operator, and EQ marks equipment. STL or KC is the office.',''],['Check for gaps','Run the health check to find construction activities with no resources.','warn']],
  slide:'ways to assign resources',
- prac:{intro:'Load your garage project.',items:['Assign a labor foreman and two laborers to one construction activity','Assign an equipment class to an excavation activity','Put placeholder PM and superintendent on PM and admin','Batch-assign one resource to three activities from the Assignments list','Run the health check and find unresourced activities']},
+ prac:{intro:'Load your garage project.',items:['Assign a laborer foreman and two laborers to Install erosion control','Assign the operator and excavator to Excavate foundation','Put placeholder PM and superintendent on PM and admin','Batch-assign one resource to three activities from the Assignments list','Run the health check and find unresourced activities']},
  quiz:[
   ['Which shortcut opens Assign Resources?',['F9','Ctrl+Alt+R','Alt+Up','Insert'],1,'Ctrl+Alt+R is one of four ways in.'],
   ['Where do you assign one resource to many activities at once?',['Preferences','The Assignments list','The risk register','Manage Calendars'],1,'The Assignments list handles batch assigning and removing.'],
@@ -150,7 +150,7 @@ Object.assign(window.COURSE.mods,{
  vids:['2.03.07'],clip:'scheduling with F9 and reading early and late dates',
  tips:[['F9 then Enter','The quickest way to schedule as you build.',''],['Release near-term dates early','You can share the first few weeks of dates before the whole schedule is finished.',''],['Sustained vs. maximum crew','Ask foremen for the crew they can keep on site, not the most they could ever send.','warn']],
  slide:'critical path method and float',
- prac:{intro:'Finish your garage baseline.',items:['Add milestones, submittals, startup and construction activities','Link everything so only the two milestones are open','Load crews and equipment on construction activities','Schedule with F9 and Enter and find the critical path','Annotate two activities with a discussion or activity note']},
+ prac:{intro:'Finish your garage baseline.',items:['Add the rest of the activities on the sheet below','Link them the way the network shows, so only the two milestones are open','Load the crews and equipment from the sheet','Set the data date to 24 Aug 2026, schedule with F9 and Enter, and find the critical path','Annotate two activities with a discussion or activity note']},
  quiz:[
   ['What does the backward pass calculate?',['Early dates','Late dates','Resources','Costs'],1,'Forward pass gives early dates, backward pass late dates.'],
   ['What is total float?',['Time before the next activity moves','Time before the project finish moves','Hours left','Calendar days'],1,'Total float measures slip before the finish date moves.'],
@@ -178,13 +178,13 @@ Object.assign(window.COURSE.mods,{
 '2.12':{t:'Optimizing the schedule',les:'Lesson 15',min:40,
  goals:['Compress a schedule in the right order','Change one thing at a time and reschedule','Shorten a loaded activity without changing hours','Read resource profiles and leveling results'],
  ideas:[['Cheapest first','Re-estimate durations, overlap activities, add resources, adjust constraints, then change calendars for extended hours.'],['One change, then F9','Make one change, schedule, and see what moved before making the next.'],['Keep the hours','To shorten a loaded activity, switch it to fixed duration and units. The hours stay and the crew grows.'],['Leveling shows the limits','Resource leveling pushes work to stay within availability. Reschedule to undo it.']],
- why:['A first-draft schedule usually finishes late. Optimizing is how you bring it in without hiding problems behind constraints.','The order matters because the later methods cost money. Re-estimating and overlapping are free. Extra crews and overtime aren\'t.'],
+ why:['A first-draft schedule usually finishes late. Optimizing is how you bring it in without hiding problems behind constraints.','The order matters because the later methods cost more. Re-estimating is free. Overlapping, extra crew and constraints might cost money. Longer days and weekends will.'],
  vids:[],clip:'compressing the critical path step by step',
  tips:[['Units per time is crew size','On an 8-hour calendar, 24 hours a day is a crew of 3.',''],['Clean up unused resources','Remove resources from the project list that nothing uses anymore.',''],['Don\'t add a missed activity quietly','If a contract activity like the allowance is missing, add it, then reschedule and see the effect.','warn']],
  slide:'five schedule compression methods',
  prac:{intro:'Optimize your garage baseline.',items:['Filter to the critical path','Re-estimate one critical duration and reschedule','Overlap two activities with a finish-to-finish lag','Shorten one loaded activity with fixed duration and units and check the hours stayed the same','Look at one resource profile for over-allocation']},
  quiz:[
-  ['Which compression method comes first?',['Overtime calendars','Re-estimating durations','Adding crews','Mandatory constraints'],1,'Start with the free methods.'],
+  ['Which compression method comes first?',['Overtime calendars','Re-estimating durations','Adding crews','Mandatory constraints'],1,'Start with the one that\'s free.'],
   ['How do you shorten a loaded activity without changing its hours?',['Fixed duration and units per time','Fixed duration and units','Delete the resource','Add a lag'],1,'Hold the units, cut the duration, and the crew rate rises.'],
   ['After each change you should…',['Make three more','Reschedule and check what moved','Save a baseline','Email the owner'],1,'One change, then F9.'],
   ['How do you undo resource leveling?',['Delete resources','Reschedule','Log out','You can\'t'],1,'Running the schedule again clears leveling.'],

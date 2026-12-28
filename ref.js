@@ -25,6 +25,7 @@ window.COURSE.refs={
   ['Milestone IDs','Uppercase M prefix, at the top of the WBS','M…'],
   ['Permit IDs','P prefix','P…'],
   ['Activity IDs','Prefix plus numbers in increments, auto-numbered','Next ID filled by Insert'],
+  ['Practice activity IDs','M, PC, SU and EX, matching the WBS element','SU110, EX100'],
   ['Resource IDs','Specific to general, with dots','LABF.STL.TRADE.LAB.GBC'],
   ['Activity names','Start with a verb','Install roof'],
   ['Workspace views','Ends in W','BL01w, UP01w, RP01w'],
