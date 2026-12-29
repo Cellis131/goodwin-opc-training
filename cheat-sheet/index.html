@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC cheat sheet</title>
+<meta name="description" content="Oracle Primavera Cloud how-tos, checklists, fixes and Goodwin scheduling standards on one searchable page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Same family as the Goodwin OPC Training course: white ground, OPC blue, spotlight yellow, Barlow + Inter.
+   Idea: the new-project path is itself a schedule. Done bars turn actual-blue and the data date line sits at the next step. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141b);--ink:light-dark(#141a22,#e8edf4);--mute:light-dark(#566170,#9aa6b5);--line:light-dark(#dde3ea,#263040);--panel:light-dark(#f4f7fb,#161c25);--blue:light-dark(#1d5fd1,#5b93f0);--blue-2:light-dark(#e6eefc,#16233a);--red:light-dark(#c8202f,#ff6b74);--green:light-dark(#22894f,#4cc382);--spot:light-dark(#ffe27a,#4a3f12);--spot-ink:light-dark(#5a4500,#ffe27a);--on:light-dark(#fff,#0e141d);--top:68px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--top) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Barlow,Inter,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(27px,3.4vw,36px)}
+a{color:var(--blue)}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+.btn.go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
+.lead{color:var(--mute);max-width:68ch;margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 18px;align-items:center;min-height:var(--top);padding:10px max(16px,2.5vw);background:var(--bg);border-bottom:1px solid var(--line)}
+.top b{font:700 20px Barlow,sans-serif;white-space:nowrap}
+.box{position:relative;display:flex;gap:8px;max-width:760px;width:100%;justify-self:center}
+.box input{flex:1;min-height:46px;border:2px solid var(--blue);border-radius:10px;padding:0 14px;font-size:16px;background:var(--bg)}
+.hits{position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:min(64vh,520px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(10,20,40,.2);padding:6px}
+.hits button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 12px;cursor:pointer;min-height:44px}
+.hits button:hover,.hits button:focus{background:var(--blue-2)}
+.hits small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.hits p{margin:0;padding:10px 12px;color:var(--mute);font-size:15px}
+.shell{display:grid;grid-template-columns:212px minmax(0,1fr);align-items:start}
+.nav{position:sticky;top:var(--top);padding:24px 12px;display:grid;gap:2px}
+.nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+.nav a:hover{background:var(--panel)}
+.nav a.on{background:var(--blue-2);color:var(--blue);font-weight:600}
+main{padding:0 max(16px,3vw) 80px;border-left:1px solid var(--line);max-width:1240px}
+section{padding-top:clamp(36px,5vw,56px)}
+@media(max-width:940px){:root{--top:64px}html{scroll-padding-top:calc(var(--top) + 66px)}.shell{display:block}main{border:0}.nav{z-index:5;display:flex;overflow-x:auto;padding:8px max(16px,2.5vw);background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.nav a{flex:none;min-height:40px;padding:8px 12px}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr) auto}.top>b{display:none}.box .btn{padding:0 12px}}
+</style>
+<header class="top">
+  <b>OPC cheat sheet</b>
+  <form class="box" id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Search the cheat sheet" aria-label="Search the cheat sheet" autocomplete="off" maxlength="1500">
+    <div class="hits" id="hits" hidden></div>
+  </form>
+  <a class="btn" href="../" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" aria-label="Training course">Course</a>
+</header>
+
+<div class="shell">
+<nav class="nav" id="nav" aria-label="Sections">
+  <a href="#path">New project</a><a href="#weekly">Weekly update</a><a href="#how">How do I</a><a href="#fix">Something's wrong</a><a href="#rules">Scheduling rules</a><a href="#standards">Goodwin standards</a><a href="#keys">Shortcuts</a><a href="#words">Terms</a>
+</nav>
+<main>
+
+<style>
+#path{padding-top:clamp(24px,3vw,38px)}
+h1{font-size:clamp(32px,4.6vw,48px)}
+.gantt{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gantt a{display:grid;grid-template-columns:minmax(128px,232px) minmax(0,1fr);align-items:stretch;color:var(--ink);text-decoration:none;font-size:15px;min-height:38px}
+.gantt a+a{border-top:1px solid var(--line)}
+.gantt a:hover{background:var(--blue-2)}
+.gantt span{padding:8px 14px;line-height:1.35;display:flex;align-items:center}
+.gantt .now span{font-weight:600}
+.gantt i{position:relative;display:block;border-left:1px solid var(--line)}
+.gantt i::before{content:'';position:absolute;top:0;bottom:-1px;left:0;width:var(--dd);background:var(--spot);opacity:.45}
+.gantt i::after{content:'';position:absolute;top:0;bottom:-1px;left:var(--dd);width:2px;margin-left:-1px;background:var(--blue)}
+.gantt u{position:absolute;z-index:1;top:50%;height:18px;margin-top:-9px;left:var(--x);width:var(--w);background:var(--green);border-radius:3px;overflow:hidden;transition:background .3s}
+.gantt u::before{content:'';position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--blue);transition:width .3s}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--mute);margin:10px 2px 0}
+.mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 20px;margin-top:26px;padding:18px;border-radius:14px;background:var(--panel)}
+.mine label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.mine input,.mine textarea{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:10px 12px;font-size:16px;min-height:46px}
+.mine textarea{min-height:76px;resize:vertical}
+.mine p{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute)}
+.steps{display:grid;margin-top:14px}
+.step{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 28px;padding:24px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step h3{font-size:22px}
+.step>div>p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{display:flex;align-items:flex-start;gap:8px}
+.ticks label{flex:1;display:flex;gap:12px;padding:9px 0;cursor:pointer}
+.ticks input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue);cursor:pointer}
+.ticks input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.how{flex:none;border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+@media(max-width:760px){.mine,.step{grid-template-columns:minmax(0,1fr)}.gantt a{grid-template-columns:150px minmax(0,1fr);font-size:14px;min-height:44px}.gantt span{padding:6px 10px}}
+</style>
+<section id="path">
+  <h1>A new project, in order</h1>
+  <p class="lead">Work down the bars. Select one to see its checklist. As you tick things off, the bars turn blue and the data date moves with you.</p>
+  <div class="gantt" id="gantt"></div>
+  <div class="key"><span>Blue is done, green is left to do. The bars show order, not how long each step takes.</span></div>
+  <div class="mine">
+    <div><label for="pname">Project name</label><input id="pname" autocomplete="off" maxlength="120" disabled></div>
+    <div><label for="pnote">What it is, and where you are with it</label><textarea id="pnote" maxlength="1500" placeholder="Scope, start and finish dates, what you're stuck on" disabled></textarea></div>
+    <p id="saved">Your ticks and notes are saved in this browser only. Nobody else who opens the site can see them.</p>
+  </div>
+  <div class="steps" id="phases"></div>
+  <button class="btn" id="resetPath">Clear the project ticks</button>
+</section>
+
+<section id="weekly">
+  <div class="sub"><div><h2>The weekly update</h2><p class="lead">Same three steps, same order, every week. Status first, change second.</p></div><button class="btn" id="resetWeek">Start a new week</button></div>
+  <div class="steps" id="weeks"></div>
+</section>
+
+<style>
+.grp{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:10px 28px;padding:22px 0;border-top:1px solid var(--line)}
+#howBox{margin-top:20px}
+.grp h3{font-size:22px;padding-top:11px}
+details{border-bottom:1px solid var(--line)}
+.grp details:last-child{border-bottom:0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 0;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';flex:none;width:18px;font:600 22px/1 Barlow,sans-serif;color:var(--blue);text-align:center}
+details[open]>summary::before{content:'\2212'}
+details[open]>summary{font-weight:600}
+.body{padding:0 0 18px 30px}
+.body ol{margin:0;padding-left:22px;display:grid;gap:7px;max-width:72ch}
+.body li::marker{color:var(--blue);font-weight:600}
+.tip{margin:12px 0 0;padding:9px 13px;border-radius:8px;background:var(--spot);color:var(--spot-ink);font-size:15px;max-width:72ch}
+.links{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px;font-size:15px;align-items:center}
+.links button{padding:0}
+.flash{animation:fl 1.6s}@keyframes fl{0%,40%{background:var(--blue-2)}}
+@media(max-width:760px){.grp{grid-template-columns:minmax(0,1fr)}.grp h3{padding-top:0}.body{padding-left:8px}}
+</style>
+<section id="how">
+  <div class="sub"><div><h2>How do I…</h2><p class="lead">Words in bold are what you'll see on the OPC screen.</p></div><button class="btn" id="openAll">Open all</button></div>
+  <div id="howBox"></div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600;border-top:0}
+td:first-child{font-weight:600}
+td .how{min-height:0;padding:0}
+#fixBox{margin-top:16px}
+#fixBox td:first-child{width:27%}#fixBox td:nth-child(2){width:28%}#fixBox td:last-child{width:58px;padding-right:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 44px;margin-top:26px;align-items:start}
+.pair h3{font-size:22px}
+.pair .wide{grid-column:1/-1}
+.pair ul{margin:12px 0 0;padding-left:20px;font-size:15px;display:grid;gap:5px}
+kbd{font:600 15px Inter,sans-serif;background:var(--panel);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:4px 10px;white-space:nowrap}
+.kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px 32px;margin-top:20px}
+.kb div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+dl{columns:2 330px;column-gap:44px;margin:20px 0 0}
+dl div{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:80ch}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td,#fixBox td:nth-child(n){width:auto;border:0;padding:2px 0}.stack td:not(:first-child)::before{content:attr(data-l) ': ';color:var(--mute);font-size:14px;font-weight:400}#fixBox td:last-child::before{content:none}}
+</style>
+<section id="fix">
+  <h2>Something's wrong</h2><p class="lead">Find what you're seeing, then try the fix. Reschedule with F9 after any change to dates or logic.</p>
+  <div id="fixBox"></div>
+</section>
+<section id="rules"><h2>Scheduling rules</h2><p class="lead">What holds a schedule together, and what the health check looks for.</p><div class="pair" id="rulesBox"></div></section>
+<section id="standards"><h2>Goodwin standards</h2><p class="lead">Views, names and categories, so every Goodwin schedule reads the same.</p><div class="pair" id="stdBox"></div></section>
+<section id="keys"><h2>Shortcuts</h2><div class="kb" id="keyBox"></div></section>
+<section id="words"><h2>Terms</h2><dl id="wordBox"></dl>
+<p class="foot">The steps come from the <a href="../">Goodwin Brothers OPC Training</a> course, checked against the OPC screens on December 28, 2026. Oracle updates OPC every month, so a button may have moved. Questions about standards or permissions go to the enablement team.</p></section>
+</main>
+</div>
+
+<style>
+.toast{position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.SHEET,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const plain=s=>String(s).replace(/\*\*/g,'');
+const COURSE='../';
+const HOW={};D.how.forEach(g=>g.items.forEach(h=>HOW[h.id]=h));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2400)};
+
+/* ---- fixed content ---- */
+const howBtn=id=>id&&HOW[id]?`<button class="how" data-how="${id}" aria-label="How: ${esc(HOW[id].t)}">How</button>`:'';
+const ticks=items=>`<ul class="ticks">${items.map(([id,t,h])=>`<li><label><input type="checkbox" data-id="${id}" disabled><span>${rich(t)}</span></label>${howBtn(h)}</li>`).join('')}</ul>`;
+$('phases').innerHTML=D.path.map(p=>`<div class="step" id="p-${p.id}"><div><h3>${esc(p.t)}</h3><p>${esc(p.why)}</p></div>${ticks(p.items)}</div>`).join('');
+$('weeks').innerHTML=D.weekly.map(p=>`<div class="step"><div><h3>${esc(p.t)}</h3><p>${esc(p.note)}</p></div>${ticks(p.items)}</div>`).join('');
+$('howBox').innerHTML=D.how.map(g=>`<div class="grp"><h3>${esc(g.g)}</h3><div>${g.items.map(h=>`<details id="h-${h.id}"><summary>${esc(h.t)}</summary><div class="body"><ol>${h.s.map(x=>`<li>${rich(x)}</li>`).join('')}</ol>${h.n?`<p class="tip">${rich(h.n)}</p>`:''}<div class="links"><a href="${COURSE}#m-${h.m.replace('.','-')}">Course module ${h.m}</a></div></div></details>`).join('')}</div></div>`).join('');
+const table=(cols,rows)=>`<table class="stack"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(cols[i])}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('fixBox').innerHTML=table(['What you see','Why','Fix',''],D.fix.map(r=>[...r.slice(0,3).map(rich),howBtn(r[3])]));
+const blocks=a=>a.map(b=>`<div class="${b.wide?'wide':''}"><h3>${esc(b.h)}</h3>${table(b.cols,b.rows.map(r=>r.map(rich)))}${b.n?`<ul>${b.n.map(x=>`<li>${rich(x)}</li>`).join('')}</ul>`:''}</div>`).join('');
+$('rulesBox').innerHTML=blocks(D.rules);$('stdBox').innerHTML=blocks(D.std);
+$('keyBox').innerHTML=D.keys.map(([k,v])=>`<div><kbd>${esc(k)}</kbd><span>${esc(v)}</span></div>`).join('');
+$('wordBox').innerHTML=D.words.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+/* ---- jump to a how-to or anything else ---- */
+const go=el=>{if(!el)return;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b){go($('h-'+b.dataset.how));return}
+});
+$('openAll').onclick=()=>{const all=[...document.querySelectorAll('#howBox details')],open=!all.every(d=>d.open);all.forEach(d=>d.open=open);$('openAll').textContent=open?'Close all':'Open all'};
+
+/* ---- progress: kept in this browser ---- */
+let S={name:'',note:'',done:{}},ready=false,saveT;
+const N=D.path.length;
+const pct=p=>p.items.filter(i=>S.done[i[0]]).length/p.items.length;
+const drawGantt=()=>{let now=D.path.findIndex(p=>pct(p)<1);if(now<0)now=N;
+  $('gantt').style.setProperty('--dd',now/N*100+'%');
+  $('gantt').innerHTML=D.path.map((p,i)=>`<a href="#p-${p.id}" class="${i===now?'now':''}" aria-label="${esc(p.t)}, ${Math.round(pct(p)*100)}% done"><span>${esc(p.t)}</span><i><u style="--x:${i/N*100}%;--w:${100/N}%;--p:${pct(p)*100}%"></u></i></a>`).join('')};
+const paint=()=>{document.querySelectorAll('[data-id]').forEach(c=>{c.checked=!!S.done[c.dataset.id];c.disabled=!ready});['pname','pnote'].forEach((id,i)=>{const v=S[i?'note':'name']||'';if(document.activeElement!==$(id))$(id).value=v;$(id).disabled=!ready});drawGantt()};
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>store.set('opc-sheet-state',S),300)};
+const clean=o=>({name:String(o&&o.name||''),note:String(o&&o.note||''),done:o&&typeof o.done==='object'&&o.done?{...o.done}:{}});
+S=clean(store.get('opc-sheet-state'));ready=true;paint();
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id||!ready)return;if(e.target.checked)S.done[id]=true;else delete S.done[id];drawGantt();save()});
+$('pname').addEventListener('input',e=>{S.name=e.target.value;save()});
+$('pnote').addEventListener('input',e=>{S.note=e.target.value;save()});
+const clearer=(btn,ids,msg)=>{const label=btn.textContent;let arm;btn.onclick=()=>{if(!ready)return;if(!arm){btn.textContent='Select again to clear';arm=setTimeout(()=>{arm=0;btn.textContent=label},4000);return}clearTimeout(arm);arm=0;btn.textContent=label;ids.forEach(i=>delete S.done[i]);paint();save();toast(msg)}};
+clearer($('resetPath'),D.path.flatMap(p=>p.items.map(i=>i[0])),'Project ticks cleared');
+clearer($('resetWeek'),D.weekly.flatMap(p=>p.items.map(i=>i[0])),'Ready for a new week');
+
+/* ---- search ---- */
+const IDX=[
+ ...D.how.flatMap(g=>g.items.map(h=>({t:h.t,k:g.g,x:plain(h.s.join(' ')+' '+(h.n||'')),el:()=>$('h-'+h.id)}))),
+ ...D.fix.map((r,i)=>({t:r[0],k:'Something\'s wrong',x:plain(r[1]+'. '+r[2]),el:()=>document.querySelectorAll('#fixBox tbody tr')[i]})),
+ ...D.path.map(p=>({t:p.t,k:'New project',x:plain(p.why+' '+p.items.map(i=>i[1]).join('. ')),el:()=>$('p-'+p.id)})),
+ ...D.weekly.map((p,i)=>({t:p.t,k:'Weekly update',x:plain(p.items.map(i=>i[1]).join('. ')),el:()=>$('weeks').children[i]})),
+ ...[['rulesBox',D.rules,'Scheduling rules'],['stdBox',D.std,'Goodwin standards']].flatMap(([id,a,k])=>a.map((b,i)=>({t:b.h,k,x:plain(b.rows.map(r=>r.join(', ')).join('. ')+' '+(b.n||[]).join(' ')),el:()=>$(id).children[i]}))),
+ ...D.keys.map((r,i)=>({t:r[0],k:'Shortcuts',x:r[1],el:()=>$('keyBox').children[i]})),
+ ...D.words.map((r,i)=>({t:r[0],k:'Terms',x:r[1],el:()=>$('wordBox').children[i]}))];
+const STOP=new Set('a an the to do does did i my me how what why is are it in on of for and or can when with where should'.split(' '));
+let found=[];
+const search=()=>{const v=$('q').value.trim().toLowerCase();const w=v.replace(/[^\w+\-./ ]/g,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));
+  if(!w.length){$('hits').hidden=true;return}
+  found=IDX.map(o=>{const t=o.t.toLowerCase(),x=(o.x+' '+o.k).toLowerCase();let s=0,n=0;w.forEach(k=>{const a=t.includes(k),b=x.includes(k);if(a)s+=6;if(b)s+=1;if(a||b)n++});return {o,s:s+n*4,n}}).filter(r=>r.n===w.length||(w.length>2&&r.n>=w.length-1)).sort((a,b)=>b.s-a.s).slice(0,12).map(r=>r.o);
+  $('hits').innerHTML=found.map((o,i)=>`<button type="button" data-hit="${i}">${esc(o.t)}<small>${esc(o.k)} · ${esc(o.x.slice(0,90))}${o.x.length>90?'…':''}</small></button>`).join('')||'<p>Nothing matches. Try a shorter word, like "baseline" or "lag".</p>';
+  $('hits').hidden=false};
+$('q').addEventListener('input',search);$('q').addEventListener('focus',search);
+$('hits').addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(!b)return;$('hits').hidden=true;go(found[+b.dataset.hit].el())});
+$('searchForm').addEventListener('keydown',e=>{const f=[...$('hits').querySelectorAll('button')],i=f.indexOf(document.activeElement);
+  if(e.key==='Escape')$('hits').hidden=true;
+  if(!$('hits').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&f.length){e.preventDefault();const n=e.key==='ArrowDown'?i+1:i-1;(n<0?$('q'):f[Math.min(n,f.length-1)]).focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#searchForm'))$('hits').hidden=true});
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();const f=$('hits').querySelector('button');if(f&&!$('hits').hidden)f.click()});
+
+/* ---- which section you're in ---- */
+const links=[...$('nav').children],secs=links.map(a=>$(a.hash.slice(1)));let lastOn=null;
+const spy=()=>{const y=innerHeight*.3;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;if(k===lastOn)return;lastOn=k;links.forEach((a,i)=>a.classList.toggle('on',i===k));const n=$('nav');if(n.scrollWidth>n.clientWidth)n.scrollLeft=links[k].offsetLeft-60};
+let raf;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;spy()})},{passive:true});addEventListener('resize',spy);spy();
+
+}
+</script>
+</body>
+</html>
