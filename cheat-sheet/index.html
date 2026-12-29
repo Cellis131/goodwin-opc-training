@@ -37,6 +37,7 @@ a{color:var(--blue)}button,input,textarea{font:inherit;color:inherit}
 .hits button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 12px;cursor:pointer;min-height:44px}
 .hits button:hover,.hits button:focus{background:var(--blue-2)}
 .hits small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.askrow{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.askrow button{color:var(--blue);font-weight:600}.askrow small{font-weight:400}
 .hits p{margin:0;padding:10px 12px;color:var(--mute);font-size:15px}
 .shell{display:grid;grid-template-columns:212px minmax(0,1fr);align-items:start}
 .nav{position:sticky;top:var(--top);padding:24px 12px;display:grid;gap:2px}
@@ -46,12 +47,13 @@ a{color:var(--blue)}button,input,textarea{font:inherit;color:inherit}
 main{padding:0 max(16px,3vw) 80px;border-left:1px solid var(--line);max-width:1240px}
 section{padding-top:clamp(36px,5vw,56px)}
 @media(max-width:940px){:root{--top:64px}html{scroll-padding-top:calc(var(--top) + 66px)}.shell{display:block}main{border:0}.nav{z-index:5;display:flex;overflow-x:auto;padding:8px max(16px,2.5vw);background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}.nav a{flex:none;min-height:40px;padding:8px 12px}}
-@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr) auto}.top>b{display:none}.box .btn{padding:0 12px}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr) auto}.top>b{display:none}.box .btn{padding:0 12px}.top{grid-template-columns:minmax(0,1fr)}.top>a{display:none!important}}
 </style>
 <header class="top">
   <b>OPC cheat sheet</b>
   <form class="box" id="searchForm" role="search">
-    <input id="q" type="search" placeholder="Search the cheat sheet" aria-label="Search the cheat sheet" autocomplete="off" maxlength="1500">
+    <input id="q" type="search" placeholder="Search, or ask a question" aria-label="Search the cheat sheet, or type a question for Claude" autocomplete="off" maxlength="1500">
+    <button class="btn go" type="button" id="askBtn">Ask Claude</button>
     <div class="hits" id="hits" hidden></div>
   </form>
   <a class="btn" href="../" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" aria-label="Training course">Course</a>
@@ -59,9 +61,28 @@ section{padding-top:clamp(36px,5vw,56px)}
 
 <div class="shell">
 <nav class="nav" id="nav" aria-label="Sections">
-  <a href="#path">New project</a><a href="#weekly">Weekly update</a><a href="#how">How do I</a><a href="#fix">Something's wrong</a><a href="#rules">Scheduling rules</a><a href="#standards">Goodwin standards</a><a href="#keys">Shortcuts</a><a href="#words">Terms</a>
+  <a href="#ask">Ask AI</a><a href="#path">New project</a><a href="#weekly">Weekly update</a><a href="#how">How do I</a><a href="#fix">Something's wrong</a><a href="#rules">Scheduling rules</a><a href="#standards">Goodwin standards</a><a href="#keys">Shortcuts</a><a href="#words">Terms</a>
 </nav>
 <main>
+
+<style>
+#ask{padding-top:clamp(22px,3vw,34px)}
+.ask{padding:20px;border-radius:14px;background:var(--blue-2)}
+.ask h2{font-size:26px}
+.ask .lead{color:var(--ink);font-size:15px;margin:6px 0 12px}
+.ask textarea{display:block;width:100%;min-height:78px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:16px;background:var(--bg);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.acts .btn:not(.go){background:var(--bg)}
+.egs{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px}
+.egs button{border:0;background:none;padding:0;min-height:40px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;text-align:left}
+</style>
+<section id="ask"><div class="ask">
+  <h2>Ask AI about OPC</h2>
+  <p class="lead">Your question opens in Claude in a new tab, with the matching steps from this sheet. Press send there. You need a Claude account, or copy it into Copilot instead.</p>
+  <textarea id="askText" aria-label="Your question" maxlength="1500" placeholder="What are you trying to do, and what do you see on the screen?"></textarea>
+  <div class="acts"><button class="btn go" id="askGo">Ask Claude</button><button class="btn" id="askCp">Copy for Copilot or another AI</button></div>
+  <div class="egs" id="egs"><button>What should I do first on a new schedule?</button><button>My finish date is late. What do I try first?</button><button>An activity is half done. What do I enter this week?</button></div>
+</div></section>
 
 <style>
 #path{padding-top:clamp(24px,3vw,38px)}
@@ -176,7 +197,7 @@ dt{font-weight:600}dd{margin:2px 0 0;font-size:15px;color:var(--mute)}
 </div>
 
 <style>
-.toast{position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{max-width:min(92vw,520px);width:max-content;position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 </style>
 <div class="toast" id="toast" role="status"></div>
@@ -191,7 +212,7 @@ const plain=s=>String(s).replace(/\*\*/g,'');
 const COURSE='../';
 const HOW={};D.how.forEach(g=>g.items.forEach(h=>HOW[h.id]=h));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2400)};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4200)};
 
 /* ---- fixed content ---- */
 const howBtn=id=>id&&HOW[id]?`<button class="how" data-how="${id}" aria-label="How: ${esc(HOW[id].t)}">How</button>`:'';
@@ -244,7 +265,8 @@ let found=[];
 const search=()=>{const v=$('q').value.trim().toLowerCase();const w=v.replace(/[^\w+\-./ ]/g,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));
   if(!w.length){$('hits').hidden=true;return}
   found=IDX.map(o=>{const t=o.t.toLowerCase(),x=(o.x+' '+o.k).toLowerCase();let s=0,n=0;w.forEach(k=>{const a=t.includes(k),b=x.includes(k);if(a)s+=6;if(b)s+=1;if(a||b)n++});return {o,s:s+n*4,n}}).filter(r=>r.n===w.length||(w.length>2&&r.n>=w.length-1)).sort((a,b)=>b.s-a.s).slice(0,12).map(r=>r.o);
-  $('hits').innerHTML=found.map((o,i)=>`<button type="button" data-hit="${i}">${esc(o.t)}<small>${esc(o.k)} · ${esc(o.x.slice(0,90))}${o.x.length>90?'…':''}</small></button>`).join('')||'<p>Nothing matches. Try a shorter word, like "baseline" or "lag".</p>';
+  $('hits').innerHTML=found.map((o,i)=>`<button type="button" data-hit="${i}">${esc(o.t)}<small>${esc(o.k)} · ${esc(o.x.slice(0,90))}${o.x.length>90?'…':''}</small></button>`).join('')||'<p>Nothing on the sheet matches that.</p>'+
+   `<div class="askrow"><button type="button" data-ask="claude">Ask Claude this<small>Opens Claude in a new tab with your question and the matching steps</small></button><button type="button" data-ask="copy">Copy it for another AI<small>Copies your question, your project notes and the whole sheet, to paste into Copilot or any other AI</small></button></div>`;
   $('hits').hidden=false};
 $('q').addEventListener('input',search);$('q').addEventListener('focus',search);
 $('hits').addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(!b)return;$('hits').hidden=true;go(found[+b.dataset.hit].el())});
@@ -252,7 +274,36 @@ $('searchForm').addEventListener('keydown',e=>{const f=[...$('hits').querySelect
   if(e.key==='Escape')$('hits').hidden=true;
   if(!$('hits').hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')&&f.length){e.preventDefault();const n=e.key==='ArrowDown'?i+1:i-1;(n<0?$('q'):f[Math.min(n,f.length-1)]).focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#searchForm'))$('hits').hidden=true});
-$('searchForm').addEventListener('submit',e=>{e.preventDefault();const f=$('hits').querySelector('button');if(f&&!$('hits').hidden)f.click()});
+$('searchForm').addEventListener('submit',e=>{e.preventDefault();const f=$('hits').querySelector('[data-hit]');if(f&&!$('hits').hidden)f.click();else askClaude()});
+
+/* ---- ask an AI. This is a static site, so it can't run one itself: it opens Claude with the question filled in,
+   and copies the same text in case Claude opens blank. Project notes never go in the link, only in the "another AI" copy. ---- */
+const RULES='Help me with Oracle Primavera Cloud (OPC) scheduling at Goodwin Brothers Construction. Go by the cheat sheet steps below for OPC clicks and Goodwin standards. If they don\'t cover something, say so, then give your best general knowledge and tell me what to check on screen. Don\'t make up menu paths. Lead with the next click, keep it short, and number the clicks in order. You can\'t see my screen.';
+const related=v=>{const w=v.toLowerCase().replace(/[^\w ]/g,' ').split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));
+  const top=IDX.map(o=>{const t=o.t.toLowerCase(),x=o.x.toLowerCase();let s=0;w.forEach(k=>{if(t.includes(k))s+=5;if(x.includes(k))s+=1});return {o,s}}).filter(r=>r.s).sort((a,b)=>b.s-a.s).slice(0,7);
+  let out='';for(const {o} of top){const b=`${o.k}: ${o.t}\n${o.x}\n\n`;if(out.length+b.length>3800)continue;out+=b}return out.trim()};
+const FULL=()=>[
+ 'NEW PROJECT, IN ORDER',...D.path.map((p,i)=>`${i+1}. ${p.t}\n`+p.items.map(x=>`   - ${x[1]}`).join('\n')),
+ '\nWEEKLY UPDATE',...D.weekly.map(p=>`${p.t}\n`+p.items.map(x=>`   - ${x[1]}`).join('\n')),
+ '\nHOW-TOS',...D.how.flatMap(g=>g.items.map(h=>`${h.t}\n`+h.s.map((x,i)=>`   ${i+1}. ${x}`).join('\n')+(h.n?`\n   Note: ${h.n}`:''))),
+ '\nTROUBLESHOOTING',...D.fix.map(r=>r.slice(0,3).join(' | ')),
+ '\nRULES AND STANDARDS',...[...D.rules,...D.std].map(b=>`${b.h}\n${b.rows.map(r=>r.join(' | ')).join('\n')}\n${(b.n||[]).join('\n')}`),
+ '\nSHORTCUTS',...D.keys.map(r=>r.join(': ')),'\nTERMS',...D.words.map(r=>r.join(': '))].map(plain).join('\n');
+const question=id=>{const v=$(id).value.trim();if(!v){$(id).focus();toast('Type your question first')}return v};
+const copyText=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>true,()=>false):Promise.resolve(false);
+function askClaude(id='q'){const v=question(id);if(!v)return;$('hits').hidden=true;const rel=related(v);
+  const t=`${RULES}\n\nMy question: ${v}${rel?`\n\nFrom the cheat sheet:\n${rel}`:''}`;
+  copyText(t).then(ok=>toast(ok?'Claude opened in a new tab. If it\'s blank there, paste: the question is copied.':'Claude opened in a new tab.'));
+  window.open('https://claude.ai/new?q='+encodeURIComponent(t),'_blank','noopener')}
+function askCopy(id='q'){const v=question(id);if(!v)return;$('hits').hidden=true;
+  const mine=S.name||S.note?`\n\nMy project: ${[S.name,S.note].filter(Boolean).join('. ')}`:'';
+  copyText(`${RULES}\n\nMy question: ${v}${mine}\n\nTHE CHEAT SHEET\n${FULL()}`).then(ok=>toast(ok?'Copied. Paste it into your AI chat.':'Your browser blocked the copy.'))}
+$('askBtn').onclick=()=>askClaude();
+$('askGo').onclick=()=>askClaude('askText');$('askCp').onclick=()=>askCopy('askText');
+$('askText').value=store.get('opc-sheet-draft')||'';$('askText').addEventListener('input',()=>store.set('opc-sheet-draft',$('askText').value));
+$('askText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();askClaude('askText')}});
+$('egs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('askText').value=b.textContent;askClaude('askText')}});
+$('hits').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)(b.dataset.ask==='claude'?askClaude:askCopy)()});
 
 /* ---- which section you're in ---- */
 const links=[...$('nav').children],secs=links.map(a=>$(a.hash.slice(1)));let lastOn=null;
